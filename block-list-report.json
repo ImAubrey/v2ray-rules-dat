@@ -1,5 +1,75 @@
 {
   "sources": {
+    "category-proxyware": {
+      "input_sha256": "10428b10b13e79033a0162d167887e79e3b4e3c359889ec4b9e66565f003acf0",
+      "category_records": {
+        "category-proxyware": 15
+      },
+      "skipped_rules": {},
+      "tags": {
+        "block": "ext:block-list.dat:category-proxyware"
+      },
+      "source": {
+        "type": "local",
+        "path": "extra-data/proxyware.txt"
+      }
+    },
+    "category-depin-bandwidth": {
+      "input_sha256": "d71d19ee4add4386b650ff7d6707c5d757a436ef61e2d888b296501f4b3eb97c",
+      "category_records": {
+        "category-depin-bandwidth": 7
+      },
+      "skipped_rules": {},
+      "tags": {
+        "block": "ext:block-list.dat:category-depin-bandwidth"
+      },
+      "source": {
+        "type": "local",
+        "path": "extra-data/depin-bandwidth.txt"
+      }
+    },
+    "category-dvpn-exit": {
+      "input_sha256": "25e0e8d43129cd8c8c4e91ade225ffe42f8f29f81ea97ba9e75cf74953903920",
+      "category_records": {
+        "category-dvpn-exit": 4
+      },
+      "skipped_rules": {},
+      "tags": {
+        "block": "ext:block-list.dat:category-dvpn-exit"
+      },
+      "source": {
+        "type": "local",
+        "path": "extra-data/dvpn-exit.txt"
+      }
+    },
+    "category-proxy-provider": {
+      "input_sha256": "c3922a40fe8efae8e8340d57ec7e41dc3cc57a409659dabd82b91aca12b8f75a",
+      "category_records": {
+        "category-proxy-provider": 7
+      },
+      "skipped_rules": {},
+      "tags": {
+        "block": "ext:block-list.dat:category-proxy-provider"
+      },
+      "source": {
+        "type": "local",
+        "path": "extra-data/proxy-provider.txt"
+      }
+    },
+    "category-compute-sharing": {
+      "input_sha256": "3cb75b98b729e5cb789503ae5e6c446109ec95ef63fe73ec7589addd4762a8a3",
+      "category_records": {
+        "category-compute-sharing": 3
+      },
+      "skipped_rules": {},
+      "tags": {
+        "block": "ext:block-list.dat:category-compute-sharing"
+      },
+      "source": {
+        "type": "local",
+        "path": "extra-data/compute-sharing.txt"
+      }
+    },
     "adguard-github": {
       "input_sha256": "3e768e3da9053a2de84ce557b8dedfed9a15691e58d82839204d9cfb5968328c",
       "category_records": {
@@ -21,6 +91,10 @@
         "important-block": "ext:block-list.dat:adguard-github-important-block",
         "allow": "ext:block-list.dat:adguard-github-allow",
         "block": "ext:block-list.dat:adguard-github"
+      },
+      "source": {
+        "type": "https",
+        "url": "https://raw.githubusercontent.com/ImAubrey/AdGuard-Rule/main/rule/all.txt"
       }
     },
     "adguard-doh": {
@@ -33,6 +107,10 @@
       },
       "tags": {
         "block": "ext:block-list.dat:adguard-doh"
+      },
+      "source": {
+        "type": "https",
+        "url": "https://raw.githubusercontent.com/jameshas/Public-DoH-Lists/main/lists/doh_domains_plain.txt"
       }
     },
     "adguard-aubrey-custom": {
@@ -45,6 +123,10 @@
       "tags": {
         "important-block": "ext:block-list.dat:adguard-aubrey-custom-important-block",
         "block": "ext:block-list.dat:adguard-aubrey-custom"
+      },
+      "source": {
+        "type": "https",
+        "url": "https://raw.githubusercontent.com/ImAubrey/AdGuard-Rule/main/single-custom-list.txt"
       }
     },
     "adguard-rebind": {
@@ -57,6 +139,24 @@
       },
       "tags": {
         "allow": "ext:block-list.dat:adguard-rebind-allow"
+      },
+      "source": {
+        "type": "https",
+        "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_71.txt"
+      }
+    },
+    "proxyware-community": {
+      "input_sha256": "c67a9b173bc64b3be532a1d74711016dec03d9f513c6c248ae99f53c45646a87",
+      "category_records": {
+        "proxyware-community": 181
+      },
+      "skipped_rules": {},
+      "tags": {
+        "block": "ext:block-list.dat:proxyware-community"
+      },
+      "source": {
+        "type": "https",
+        "url": "https://raw.githubusercontent.com/Flo5k5/proxyware-blocklist/main/proxyware.txt"
       }
     }
   }

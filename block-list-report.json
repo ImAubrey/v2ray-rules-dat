@@ -129,24 +129,27 @@
       },
       "source": {
         "type": "https",
-        "url": "https://raw.githubusercontent.com/ImAubrey/AdGuard-Rule/main/rule/all.txt",
-        "git_commit": "5bb6de39ff4c000ead79ec183a2ea66a7c48c2af"
+        "url": "https://raw.githubusercontent.com/ImAubrey/AdGuard-Rule/main/rule/all.txt"
       }
     },
     "adguard-doh": {
-      "input_sha256": "28909c95dd324e6750a7ac888fb0563f0dff35f27650d8d7fd5939a477bd2a16",
+      "input_sha256": "6f9eb01b45eb3ba713d954be706d30a3023e1cd2d011bdd0085babc5c7d8655d",
       "category_records": {
-        "adguard-doh": 652
+        "adguard-doh": 1411
       },
-      "skipped_rules": {
-        "unsupported_pattern": 1
-      },
+      "skipped_rules": {},
       "tags": {
         "block": "ext:block-list.dat:adguard-doh"
       },
+      "protected_domains_checked": [
+        "github.com",
+        "api.github.com",
+        "raw.githubusercontent.com",
+        "t.co"
+      ],
       "source": {
         "type": "https",
-        "url": "https://raw.githubusercontent.com/jameshas/Public-DoH-Lists/main/lists/doh_domains_plain.txt"
+        "url": "https://raw.githubusercontent.com/dibdot/DoH-IP-blocklists/master/doh-domains.txt"
       }
     },
     "adguard-aubrey-custom": {
@@ -208,10 +211,5 @@
       ],
       "tag": "ext:block-list.dat:category-proxyware-all"
     }
-  },
-  "build": {
-    "generator_commit": "7c422e5a190eccb497778a5e8388aaf79257cbd9",
-    "upstream_commit": "5bb6de39ff4c000ead79ec183a2ea66a7c48c2af",
-    "upstream_input_pinned": true
   }
 }

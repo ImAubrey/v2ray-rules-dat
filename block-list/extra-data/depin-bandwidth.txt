@@ -1,0 +1,14 @@
+! DePIN / bandwidth-node candidates from the forwarded 2026-12-06 inventory.
+! Added 2026-12-08. Separate opt-in policy; a domain visit does not establish exit activity.
+! Grass (legacy and current branding)
+||getgrass.io^
+||grass.io^
+! Nodepay
+||nodepay.ai^
+! Gradient Network
+||gradient.network^
+! Meson / GagaNode
+||meson.network^
+||gaganode.com^
+! Pipe CDN
+||pipecdn.app^

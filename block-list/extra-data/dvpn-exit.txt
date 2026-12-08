@@ -1,0 +1,9 @@
+! dVPN / P2P VPN services from the forwarded 2026-12-06 inventory.
+! Added 2026-12-08. Whole-service policy, including websites and client use.
+! Mysterium / MystNodes
+||mysterium.network^
+||mystnodes.com^
+! Hola
+||hola.org^
+! Urban VPN
+||urban-vpn.com^

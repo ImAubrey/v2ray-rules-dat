@@ -1,0 +1,8 @@
+! Compute / infrastructure candidates retained from the forwarded 2026-12-06 inventory.
+! Added 2026-12-08. This category is separate from proxyware and is not evidence of proxy exits.
+! Fluidstack currently describes compute infrastructure: https://fluidstack.io/
+||fluidstack.io^
+! LoadTeam processes jobs with idle compute: https://www.loadteam.com/
+||loadteam.com^
+! Koii is retained as a compute/node candidate pending deployment-specific verification.
+||koii.network^

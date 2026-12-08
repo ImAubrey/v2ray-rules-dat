@@ -1,0 +1,33 @@
+! Bandwidth-sharing applications from the forwarded 2026-12-06 inventory.
+! Added 2026-12-08. A match is an administrative policy signal, not proof of an active exit.
+! Each anchored rule covers the named domain and its subdomains.
+!
+! TraffMonetizer: retain the legacy domain alongside the current .io domain.
+! https://traffmonetizer.io/terms-of-service/
+! https://geiserx.github.io/CashPilot/guides/traffmonetizer/#domain-move-to-traffmonetizerio-november-2026
+||traffmonetizer.io^
+||traffmonetizer.com^
+! Honeygain
+||honeygain.com^
+||honeygain.me^
+! EarnApp; commercial Bright Data / Luminati domains have their own category.
+||earnapp.com^
+! Pawns.app; the IPRoyal parent brand has its own category.
+||pawns.app^
+! PacketStream
+||packetstream.io^
+! Repocket
+||repocket.co^
+! Earn.FM / Fleet
+||earn.fm^
+! Peer2Profit legacy endpoints
+||peer2profit.com^
+||p2pr.me^
+! ProxyLite
+||proxylite.ru^
+! ByteLixir
+||bytelixir.com^
+! Bitping also exposes proxy endpoints: https://www.bitping.com/
+||bitping.com^
+! PacketShare
+||packetshare.io^

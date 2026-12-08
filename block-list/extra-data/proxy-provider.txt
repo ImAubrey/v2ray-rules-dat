@@ -1,0 +1,15 @@
+! Commercial proxy providers / SDK brands from the forwarded 2026-12-06 inventory.
+! Added 2026-12-08. Provider access alone does not imply that this host is an exit.
+! Bright Data / Luminati
+||brightdata.com^
+||luminati.io^
+! IPRoyal (Pawns.app is in category-proxyware)
+||iproyal.com^
+! Infatica
+||infatica.io^
+! Massive
+||joinmassive.com^
+! NetNut
+||netnut.io^
+! Proxidize
+||proxidize.com^

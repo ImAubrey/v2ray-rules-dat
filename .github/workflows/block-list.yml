@@ -47,7 +47,8 @@ jobs:
           work=$(mktemp -d "$RUNNER_TEMP/block-list.XXXXXX")
           trap 'rm -rf -- "$work"' EXIT
           python3 block-list/generate_bank.py community/data "$work/data" block-list/category-bank-legacy
-          python3 block-list/compile_adguard_domains.py block-list/adguard-sources.json "$work/data" "$work/block-list-report.json"
+          python3 block-list/compile_adguard_domains.py block-list/adguard-sources.json "$work/data" "$work/block-list-report.json" \
+            --local-sources block-list/extra-sources.json
           (
             cd compiler
             go run ./ --datapath="$work/data" --outputpath="$work" --datname=block-list.dat --exportlists= --excludeattrs= --togfwlist=
@@ -55,6 +56,7 @@ jobs:
           )
           mkdir -p "$RUNNER_TEMP/block-list-publication"
           install -m 0644 "$work/block-list.dat" "$work/block-list-report.json" "$RUNNER_TEMP/block-list-publication/"
+          install -m 0644 block-list/licenses/proxyware-community-MIT.txt "$RUNNER_TEMP/block-list-publication/proxyware-community-MIT.txt"
           cd "$RUNNER_TEMP/block-list-publication"
           sha256sum block-list.dat > block-list.dat.sha256sum
       - name: Publish the block-list snapshot
@@ -66,9 +68,14 @@ jobs:
           trap 'rm -rf -- "$index_dir"' EXIT
           export GIT_INDEX_FILE="$index_dir/index"
           git read-tree --empty
-          git -C "$output" --git-dir="$GITHUB_WORKSPACE/.git" --work-tree="$output" add -- block-list.dat block-list.dat.sha256sum block-list-report.json
+          git -C "$output" --git-dir="$GITHUB_WORKSPACE/.git" --work-tree="$output" add -- block-list.dat block-list.dat.sha256sum block-list-report.json proxyware-community-MIT.txt
           tree=$(git write-tree)
-          commit=$(git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit-tree "$tree" -m 'Publish block-list.dat')
           branch=refs/heads/block-list
           previous=$(git ls-remote --refs origin "$branch" | cut -f1)
-          git push --force-with-lease="$branch:$previous" origin "$commit:$branch"
+          parent=()
+          if [ -n "$previous" ]; then
+            git fetch --depth 1 origin "$branch"
+            parent=(-p "$(git rev-parse FETCH_HEAD)")
+          fi
+          commit=$(git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit-tree "$tree" "${parent[@]}" -m 'Publish block-list.dat')
+          git push origin "$commit:$branch"

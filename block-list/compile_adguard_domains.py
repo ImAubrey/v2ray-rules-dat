@@ -177,10 +177,37 @@ def load_sources(manifest: Path) -> dict[str, str]:
     return selected
 
 
-def download_and_compile(manifest: Path, output: Path) -> dict:
+def load_local_sources(manifest: Path) -> dict[str, Path]:
+    data = json.loads(manifest.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+    if not isinstance(data, dict):
+        raise ValueError("the local source manifest must be a JSON object of names and paths")
+    root = manifest.parent.resolve()
+    selected = {}
+    for key, value in data.items():
+        name = key.lower()
+        if not TAG.fullmatch(name) or name == "all":
+            raise ValueError(f"invalid GeoSite tag: {key!r}")
+        if name in selected:
+            raise ValueError(f"duplicate GeoSite tag: {name}")
+        if not isinstance(value, str) or not value or Path(value).is_absolute():
+            raise ValueError(f"{name} requires a relative source path")
+        path = (root / value).resolve()
+        if not path.is_relative_to(root):
+            raise ValueError(f"{name} source escapes the manifest directory")
+        if not path.is_file():
+            raise ValueError(f"{name} source is not a regular file: {value}")
+        selected[name] = path
+    return selected
+
+
+def download_and_compile(manifest: Path, output: Path, local_manifest: Path | None = None) -> dict:
     selected = load_sources(manifest)
+    local_sources = load_local_sources(local_manifest) if local_manifest is not None else {}
+    overlap = selected.keys() & local_sources.keys()
+    if overlap:
+        raise ValueError(f"duplicate remote/local GeoSite tags: {sorted(overlap)}")
     with TemporaryDirectory(prefix="adguard-lists-") as scratch:
-        sources = {}
+        sources = dict(local_sources)
         for name, url in selected.items():
             path = Path(scratch) / name
             subprocess.run(
@@ -190,7 +217,15 @@ def download_and_compile(manifest: Path, output: Path) -> dict:
                 check=True,
             )
             sources[name] = path
-        return compile_sources(sources, output)
+        report = compile_sources(sources, output)
+        for name, url in selected.items():
+            report["sources"][name]["source"] = {"type": "https", "url": url}
+        for name, path in local_sources.items():
+            report["sources"][name]["source"] = {
+                "type": "local",
+                "path": str(path.relative_to(local_manifest.parent.resolve())),
+            }
+        return report
 
 
 if __name__ == "__main__":
@@ -198,7 +233,8 @@ if __name__ == "__main__":
     parser.add_argument("manifest", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("report", type=Path)
+    parser.add_argument("--local-sources", type=Path, help="manifest of checked-in AdGuard lists")
     args = parser.parse_args()
-    report = json.dumps(download_and_compile(args.manifest, args.output), indent=2)
+    report = json.dumps(download_and_compile(args.manifest, args.output, args.local_sources), indent=2)
     args.report.write_text(report + "\n", encoding="utf-8")
     print(report)

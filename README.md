@@ -2,6 +2,61 @@
 
 [**V2Ray**](https://github.com/v2fly/v2ray-core) 路由规则文件加强版，可代替 V2Ray 官方 `geoip.dat` 和 `geosite.dat`，适用于 [V2Ray](https://github.com/v2fly/v2ray-core)、[Xray-core](https://github.com/XTLS/Xray-core)、[mihomo](https://github.com/MetaCubeX/mihomo/tree/Meta)、[hysteria](https://github.com/apernet/hysteria)、[Trojan-Go](https://github.com/p4gefau1t/trojan-go)、[leaf](https://github.com/eycorsican/leaf)。使用 GitHub Actions 北京时间每天早上 6 点自动构建，保证规则最新。
 
+## 外置 extra 规则库（block-list.dat）
+
+独立构建的 `block-list.dat` 通过 `block-list` 分支发布，使用
+`ext:block-list.dat:<分类>` 引用。已有的 `ADGUARD-GITHUB` 是其中一个分类，
+来源是 [ImAubrey/AdGuard-Rule](https://github.com/ImAubrey/AdGuard-Rule) 的
+`rule/all.txt`；它是域名规则的可表达子集，原列表中的例外与优先级另有分类。
+这条构建链路使用 `block-list/`，不向默认 `geosite.dat` 导入额外规则。
+
+新增分类如下，分类名不区分大小写：
+
+| 分类 | 范围 |
+| --- | --- |
+| `CATEGORY-PROXYWARE` | TraffMonetizer、Honeygain、EarnApp、Pawns.app、PacketStream、Repocket、Earn.FM、Peer2Profit、ProxyLite、ByteLixir、Bitping、PacketShare |
+| `CATEGORY-DEPIN-BANDWIDTH` | Grass、Nodepay、Gradient、Meson、GagaNode、Pipe CDN 的带宽节点候选 |
+| `CATEGORY-DVPN-EXIT` | Mysterium / MystNodes、Hola、Urban VPN |
+| `CATEGORY-PROXY-PROVIDER` | Bright Data / Luminati、IPRoyal、Infatica、Massive、NetNut、Proxidize 商业代理和 SDK 品牌 |
+| `CATEGORY-COMPUTE-SHARING` | 原转发记录中的 Fluidstack、LoadTeam、Koii 算力或节点候选，独立于代理出口分类 |
+| `PROXYWARE-COMMUNITY` | 自动同步 Flo5k5/proxyware-blocklist；包含 SDK、商业代理、dVPN、DePIN 等混合条目，按需选择 |
+
+本地补充依据 2026-12-06 的转发记录整理，源文件位于
+`block-list/extra-data/`，由 `block-list/extra-sources.json` 登记。
+记录中的 API 子域由根域规则覆盖；例如 `||traffmonetizer.io^` 会编译为
+`domain:traffmonetizer.io`，覆盖根域及所有子域。保留旧 `.com` 并补充当前
+`.io`，因此不依赖社区清单是否及时收录新域名。社区规则的来源及 MIT
+许可证见 [Flo5k5/proxyware-blocklist](https://github.com/Flo5k5/proxyware-blocklist)
+和 `block-list/licenses/proxyware-community-MIT.txt`。
+
+这些分类供管理员制定策略，查询或访问相关域名本身不证明正在运行出口节点。
+商业代理、算力和 DePIN 单独分类，均不会因下载数据库而自动启用封禁。
+建议先使用 Acore 的 `mark` 动作观察：
+
+~~~json
+{
+  "firewall": {
+    "rules": [
+      {
+        "domain": ["ext:block-list.dat:CATEGORY-PROXYWARE"],
+        "action": "mark",
+        "ruleTag": "observe-proxyware"
+      }
+    ]
+  }
+}
+~~~
+
+需要阻断时使用 `action: "block"`，将规则放在可能提前放行的规则之前；
+其他分类可以分别配置。外置库命中使用规则事件和 `ruleTag` 留证，
+默认连接的 GeoSite 分类仍取自默认数据库。
+订阅下载或替换文件后，需要显式热加载引用它的 `firewall`、`routing`
+或 `dns` 模块，并检查任务成功状态。
+
+构建会同时保留已有银行、AdGuard 等分类，并在
+`block-list-report.json` 记录每个输入的来源、SHA-256、记录数和跳过的规则。
+本地清单使用相对于清单文件的路径，构建器拒绝越界路径和重复分类名。
+
 ## 规则文件生成方式
 
 ### geoip.dat

@@ -71,20 +71,21 @@
       }
     },
     "adguard-github": {
-      "input_sha256": "3e768e3da9053a2de84ce557b8dedfed9a15691e58d82839204d9cfb5968328c",
+      "input_sha256": "a96b531cdff7b9dbe37de9b3995077bbab64cc79bfaa2b30a1ac46342ebf0835",
       "category_records": {
         "adguard-github-important-allow": 19,
         "adguard-github-important-block": 12,
         "adguard-github-allow": 150,
-        "adguard-github": 2344752
+        "adguard-github": 1554159
       },
       "skipped_rules": {
-        "exception_modifiers": 851,
+        "badfilter": 2,
+        "exception_modifiers": 861,
         "exception_pattern": 62,
         "exception_regex": 6,
-        "modifiers": 8243,
-        "regex": 3679,
-        "unsupported_pattern": 6861
+        "modifiers": 8719,
+        "regex": 3759,
+        "unsupported_pattern": 7043
       },
       "tags": {
         "important-allow": "ext:block-list.dat:adguard-github-important-allow",
@@ -97,7 +98,7 @@
         "allow_overrides_important_blocks": true,
         "allow_domain_count": 165,
         "removed_records": {
-          "block": 249,
+          "block": 243,
           "important-block": 0
         },
         "removed_samples": {
@@ -128,7 +129,8 @@
       },
       "source": {
         "type": "https",
-        "url": "https://raw.githubusercontent.com/ImAubrey/AdGuard-Rule/main/rule/all.txt"
+        "url": "https://raw.githubusercontent.com/ImAubrey/AdGuard-Rule/main/rule/all.txt",
+        "git_commit": "5bb6de39ff4c000ead79ec183a2ea66a7c48c2af"
       }
     },
     "adguard-doh": {
@@ -206,5 +208,10 @@
       ],
       "tag": "ext:block-list.dat:category-proxyware-all"
     }
+  },
+  "build": {
+    "generator_commit": "7c422e5a190eccb497778a5e8388aaf79257cbd9",
+    "upstream_commit": "5bb6de39ff4c000ead79ec183a2ea66a7c48c2af",
+    "upstream_input_pinned": true
   }
 }

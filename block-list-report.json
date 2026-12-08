@@ -76,7 +76,7 @@
         "adguard-github-important-allow": 19,
         "adguard-github-important-block": 12,
         "adguard-github-allow": 150,
-        "adguard-github": 2345001
+        "adguard-github": 2344752
       },
       "skipped_rules": {
         "exception_modifiers": 851,
@@ -91,6 +91,40 @@
         "important-block": "ext:block-list.dat:adguard-github-important-block",
         "allow": "ext:block-list.dat:adguard-github-allow",
         "block": "ext:block-list.dat:adguard-github"
+      },
+      "allow_overrides": {
+        "policy": "same-or-parent-or-child",
+        "allow_overrides_important_blocks": true,
+        "allow_domain_count": 165,
+        "removed_records": {
+          "block": 249,
+          "important-block": 0
+        },
+        "removed_samples": {
+          "block": [
+            "domain:1.hao123.com",
+            "domain:a8cv.cpi.ad.jp",
+            "domain:a8cv.secure.sakura.ad.jp",
+            "domain:act.commercial.shouji.360.cn",
+            "domain:actio.systems",
+            "domain:ad.360.cn",
+            "domain:ad.dev.360.cn",
+            "domain:ad.doubleclick.net",
+            "domain:ad.iot.360.cn",
+            "domain:ad.jia.360.cn",
+            "domain:ad.life.360.cn",
+            "domain:adapi.shouji.360.cn",
+            "domain:adapter.shouji.360.cn",
+            "domain:adashx.ut.uc.cn",
+            "domain:adjust.com",
+            "domain:adnxs.com",
+            "domain:ads.linkedin.com",
+            "domain:ads.uc.cn",
+            "domain:adslot.uc.cn",
+            "domain:adsmind.gdtimg.com"
+          ],
+          "important-block": []
+        }
       },
       "source": {
         "type": "https",

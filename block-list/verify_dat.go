@@ -35,6 +35,67 @@ func covered(domain *routercommon.Domain, rules map[domainKey]bool) bool {
 	}
 }
 
+func hostnameRule(domain *routercommon.Domain) (string, bool) {
+	value := domain.GetValue()
+	switch domain.GetType() {
+	case routercommon.Domain_RootDomain, routercommon.Domain_Full:
+		return strings.ToLower(value), true
+	case routercommon.Domain_Regex:
+		const prefix = `(^|\.)`
+		if strings.HasPrefix(value, prefix) {
+			host := strings.ReplaceAll(strings.TrimPrefix(value, prefix), `\.`, ".")
+			if host != "" && !strings.ContainsAny(host, `\^$*+?[](){}`) {
+				return strings.ToLower(host), true
+			}
+		}
+	}
+	return "", false
+}
+
+func verifyAllowOverrides(name string, tags map[string][]*routercommon.Domain) error {
+	allowed := make(map[string]bool)
+	ancestors := make(map[string]bool)
+	for _, suffix := range []string{"-ALLOW", "-IMPORTANT-ALLOW"} {
+		for _, domain := range tags[strings.ToUpper(name)+suffix] {
+			if host, ok := hostnameRule(domain); ok {
+				allowed[host] = true
+				for {
+					ancestors[host] = true
+					_, parent, found := strings.Cut(host, ".")
+					if !found {
+						break
+					}
+					host = parent
+				}
+			}
+		}
+	}
+	for _, suffix := range []string{"", "-IMPORTANT-BLOCK"} {
+		for _, domain := range tags[strings.ToUpper(name)+suffix] {
+			host, ok := hostnameRule(domain)
+			if !ok {
+				return fmt.Errorf("%s has a block rule whose hostname cannot be verified", name)
+			}
+			overlap := ancestors[host]
+			for !overlap {
+				if allowed[host] {
+					overlap = true
+					break
+				}
+				_, parent, found := strings.Cut(host, ".")
+				if !found {
+					break
+				}
+				host = parent
+			}
+			if overlap {
+				return fmt.Errorf("%s block %q overlaps its allow list", name, domain.GetValue())
+			}
+		}
+	}
+	return nil
+}
+
 func verify(file, reportPath string) error {
 	raw, err := os.ReadFile(file)
 	if err != nil {
@@ -79,7 +140,10 @@ func verify(file, reportPath string) error {
 	}
 	var report struct {
 		Sources map[string]struct {
-			Tags map[string]string `json:"tags"`
+			Tags           map[string]string `json:"tags"`
+			AllowOverrides *struct {
+				Policy string `json:"policy"`
+			} `json:"allow_overrides"`
 		} `json:"sources"`
 		Merges map[string]struct {
 			Members []string `json:"members"`
@@ -94,6 +158,14 @@ func verify(file, reportPath string) error {
 			tag, ok := strings.CutPrefix(reference, "ext:block-list.dat:")
 			if !ok || len(tags[strings.ToUpper(tag)]) == 0 {
 				return fmt.Errorf("%s references missing block-list tag %q", name, reference)
+			}
+		}
+		if source.AllowOverrides != nil {
+			if source.AllowOverrides.Policy != "same-or-parent-or-child" {
+				return fmt.Errorf("%s has an unsupported allow override policy", name)
+			}
+			if err := verifyAllowOverrides(name, tags); err != nil {
+				return err
 			}
 		}
 	}

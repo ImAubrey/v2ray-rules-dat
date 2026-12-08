@@ -7,8 +7,22 @@
 独立构建的 `block-list.dat` 通过 `block-list` 分支发布，使用
 `ext:block-list.dat:<分类>` 引用。已有的 `ADGUARD-GITHUB` 是其中一个分类，
 来源是 [ImAubrey/AdGuard-Rule](https://github.com/ImAubrey/AdGuard-Rule) 的
-`rule/all.txt`；它是域名规则的可表达子集，原列表中的例外与优先级另有分类。
+`rule/all.txt`；它是域名规则的可表达子集。
 这条构建链路使用 `block-list/`，不向默认 `geosite.dat` 导入额外规则。
+
+`ADGUARD-GITHUB` 在生成时会二次应用自身的 `-allow` 与
+`-important-allow` 白名单。域名相同，或任意一方是另一方的子域，
+就从普通及 important 拦截列表中移除整条拦截记录。例如：
+
+- block 为 `abc.d.com`、allow 为 `d.com`：移除 `abc.d.com`。
+- block 为 `d.com`、allow 为 `abc.d.com`：移除整个 `d.com` 拦截项。
+- block 为 `abc.d.com`、allow 为 `xyz.d.com`：属于不同子域，保留拦截项。
+
+比较按完整域名标签进行，`notd.com` 与 `d.com` 不视为重叠。
+这是本仓库明确采用的白名单覆盖策略；allow 也覆盖 important 拦截，
+父域条目会整条删除，调用方只需引用 `ext:block-list.dat:adguard-github`。
+白名单分类继续发布供审计；`block-list-report.json` 的
+`allow_overrides` 记录删除数量和样例。其他来源不套用此策略。
 
 新增分类如下，分类名不区分大小写：
 

@@ -100,6 +100,57 @@ def category_name(name: str, kind: str) -> str:
     return name if kind == "block" else f"{name}-{kind}"
 
 
+def record_hostname(record: str) -> str | None:
+    kind, _, value = record.partition(":")
+    if kind in ("domain", "full"):
+        return value
+    # This is the only regex shape emitted by convert(), for ||host without ^.
+    prefix = r"(^|\.)"
+    if kind == "regexp" and value.startswith(prefix):
+        return hostname(value[len(prefix):].replace(r"\.", "."))
+    return None
+
+
+def domain_suffixes(domain: str):
+    while domain:
+        yield domain
+        _, separator, domain = domain.partition(".")
+        if not separator:
+            break
+
+
+def apply_allow_overrides(categories: dict[str, set[str]]) -> dict:
+    allowed = {
+        host
+        for category in ("allow", "important-allow")
+        for record in categories[category]
+        if (host := record_hostname(record)) is not None
+    }
+    # If the block is a parent of an allow entry, drop that whole block too.
+    ancestors = {parent for host in allowed for parent in domain_suffixes(host)}
+
+    def overlaps(record: str) -> bool:
+        host = record_hostname(record)
+        return host is not None and (
+            host in ancestors or any(parent in allowed for parent in domain_suffixes(host))
+        )
+
+    removed_counts = {}
+    samples = {}
+    for category in ("block", "important-block"):
+        removed = {record for record in categories[category] if allowed and overlaps(record)}
+        categories[category].difference_update(removed)
+        removed_counts[category] = len(removed)
+        samples[category] = sorted(removed)[:20]
+    return {
+        "policy": "same-or-parent-or-child",
+        "allow_overrides_important_blocks": True,
+        "allow_domain_count": len(allowed),
+        "removed_records": removed_counts,
+        "removed_samples": samples,
+    }
+
+
 def compile_categories(source: Path, output: Path, name: str) -> dict:
     disabled = disabled_rules(source)
     categories = {category: set() for category in CATEGORIES}
@@ -116,6 +167,14 @@ def compile_categories(source: Path, output: Path, name: str) -> dict:
 
     if not any(categories.values()):
         raise ValueError(f"{name} contains no supported domain rules")
+    override_report = None
+    if name.lower() == "adguard-github":
+        had_blocks = bool(categories["block"] or categories["important-block"])
+        override_report = apply_allow_overrides(categories)
+        if had_blocks and not (categories["block"] or categories["important-block"]):
+            # Publishing a missing/empty blocking category would invalidate
+            # existing consumers; retain the previous successful publication.
+            raise ValueError(f"{name} has no block rules after allow overrides")
     output.mkdir(parents=True, exist_ok=True)
     tags = {}
     records = {}
@@ -136,12 +195,15 @@ def compile_categories(source: Path, output: Path, name: str) -> dict:
         records[tag] = len(entries)
     with source.open("rb") as stream:
         input_sha256 = hashlib.file_digest(stream, "sha256").hexdigest()
-    return {
+    report = {
         "input_sha256": input_sha256,
         "category_records": records,
         "skipped_rules": dict(sorted(skipped.items())),
         "tags": tags,
     }
+    if override_report is not None:
+        report["allow_overrides"] = override_report
+    return report
 
 
 def compile_sources(sources: dict[str, Path], output: Path) -> dict:

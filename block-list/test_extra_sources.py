@@ -22,13 +22,15 @@ class ExtraSourceTests(unittest.TestCase):
             def download(command, **kwargs):
                 self.assertTrue(kwargs["check"])
                 destination = Path(command[command.index("--output") + 1])
-                destination.write_text("||ads.example.org^\n@@||safe.ads.example.org^\n")
+                destination.write_text(
+                    "||ads.example.org^\n||blocked.example.net^\n@@||safe.ads.example.org^\n"
+                )
 
             with patch("compile_adguard_domains.subprocess.run", side_effect=download) as fetch:
                 output = root / "data"
                 report = download_and_compile(remote, output, local)
             fetch.assert_called_once()
-            self.assertEqual((output / "adguard-github").read_text(), "domain:ads.example.org\n")
+            self.assertEqual((output / "adguard-github").read_text(), "domain:blocked.example.net\n")
             self.assertEqual((output / "adguard-github-allow").read_text(), "domain:safe.ads.example.org\n")
             self.assertEqual(
                 (output / "category-proxyware").read_text(),

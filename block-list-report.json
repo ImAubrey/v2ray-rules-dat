@@ -159,5 +159,18 @@
         "url": "https://raw.githubusercontent.com/Flo5k5/proxyware-blocklist/main/proxyware.txt"
       }
     }
+  },
+  "merges": {
+    "category-proxyware-all": {
+      "members": [
+        "category-proxyware",
+        "category-depin-bandwidth",
+        "category-dvpn-exit",
+        "category-proxy-provider",
+        "category-compute-sharing",
+        "proxyware-community"
+      ],
+      "tag": "ext:block-list.dat:category-proxyware-all"
+    }
   }
 }

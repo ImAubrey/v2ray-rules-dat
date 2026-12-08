@@ -14,12 +14,34 @@
 
 | 分类 | 范围 |
 | --- | --- |
+| `CATEGORY-PROXYWARE-ALL` | 以下六类的完整并集，包含全部手工补充及自动更新的社区规则 |
 | `CATEGORY-PROXYWARE` | TraffMonetizer、Honeygain、EarnApp、Pawns.app、PacketStream、Repocket、Earn.FM、Peer2Profit、ProxyLite、ByteLixir、Bitping、PacketShare |
 | `CATEGORY-DEPIN-BANDWIDTH` | Grass、Nodepay、Gradient、Meson、GagaNode、Pipe CDN 的带宽节点候选 |
 | `CATEGORY-DVPN-EXIT` | Mysterium / MystNodes、Hola、Urban VPN |
 | `CATEGORY-PROXY-PROVIDER` | Bright Data / Luminati、IPRoyal、Infatica、Massive、NetNut、Proxidize 商业代理和 SDK 品牌 |
 | `CATEGORY-COMPUTE-SHARING` | 原转发记录中的 Fluidstack、LoadTeam、Koii 算力或节点候选，独立于代理出口分类 |
 | `PROXYWARE-COMMUNITY` | 自动同步 Flo5k5/proxyware-blocklist；包含 SDK、商业代理、dVPN、DePIN 等混合条目，按需选择 |
+
+合并范围由 `block-list/extra-merge.json` 指定：
+
+~~~json
+{
+  "category-proxyware-all": [
+    "category-proxyware",
+    "category-depin-bandwidth",
+    "category-dvpn-exit",
+    "category-proxy-provider",
+    "category-compute-sharing",
+    "proxyware-community"
+  ]
+}
+~~~
+
+统一覆盖上述全部项目时引用 `ext:block-list.dat:category-proxyware-all`；
+原来的六个分类继续支持单独引用。构建时使用分类包含关系生成并集，
+编译器去重，社区源更新也会进入合并项。增减成员只需修改这份 JSON，
+无需复制域名。也可以添加其他合并项或引用另一个合并项；
+构建器会拒绝不存在的分类、循环引用和覆盖已有分类名。
 
 本地补充依据 2026-12-06 的转发记录整理，源文件位于
 `block-list/extra-data/`，由 `block-list/extra-sources.json` 登记。
@@ -30,7 +52,8 @@
 和 `block-list/licenses/proxyware-community-MIT.txt`。
 
 这些分类供管理员制定策略，查询或访问相关域名本身不证明正在运行出口节点。
-商业代理、算力和 DePIN 单独分类，均不会因下载数据库而自动启用封禁。
+合并项包含商业代理、算力及 DePIN，启用时按六类的全部范围匹配。
+下载数据库本身不会自动启用封禁。
 建议先使用 Acore 的 `mark` 动作观察：
 
 ~~~json
@@ -38,7 +61,7 @@
   "firewall": {
     "rules": [
       {
-        "domain": ["ext:block-list.dat:CATEGORY-PROXYWARE"],
+        "domain": ["ext:block-list.dat:CATEGORY-PROXYWARE-ALL"],
         "action": "mark",
         "ruleTag": "observe-proxyware"
       }
@@ -54,7 +77,7 @@
 或 `dns` 模块，并检查任务成功状态。
 
 构建会同时保留已有银行、AdGuard 等分类，并在
-`block-list-report.json` 记录每个输入的来源、SHA-256、记录数和跳过的规则。
+`block-list-report.json` 记录每个输入的来源、SHA-256、记录数、跳过的规则和合并项成员。
 本地清单使用相对于清单文件的路径，构建器拒绝越界路径和重复分类名。
 
 ## 规则文件生成方式

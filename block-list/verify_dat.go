@@ -81,6 +81,10 @@ func verify(file, reportPath string) error {
 		Sources map[string]struct {
 			Tags map[string]string `json:"tags"`
 		} `json:"sources"`
+		Merges map[string]struct {
+			Members []string `json:"members"`
+			Tag     string   `json:"tag"`
+		} `json:"merges"`
 	}
 	if err := json.Unmarshal(reportBytes, &report); err != nil {
 		return err
@@ -90,6 +94,34 @@ func verify(file, reportPath string) error {
 			tag, ok := strings.CutPrefix(reference, "ext:block-list.dat:")
 			if !ok || len(tags[strings.ToUpper(tag)]) == 0 {
 				return fmt.Errorf("%s references missing block-list tag %q", name, reference)
+			}
+		}
+	}
+	for name, merge := range report.Merges {
+		aggregate := tags[strings.ToUpper(name)]
+		if merge.Tag != "ext:block-list.dat:"+name || len(aggregate) == 0 || len(merge.Members) == 0 {
+			return fmt.Errorf("invalid merged category %q", name)
+		}
+		patterns := make(map[domainKey]bool)
+		for _, domain := range aggregate {
+			patterns[domainKey{domain.GetType(), domain.GetValue()}] = true
+		}
+		memberPatterns := make(map[domainKey]bool)
+		for _, member := range merge.Members {
+			domains := tags[strings.ToUpper(member)]
+			if len(domains) == 0 {
+				return fmt.Errorf("%s references missing merged member %q", name, member)
+			}
+			for _, domain := range domains {
+				memberPatterns[domainKey{domain.GetType(), domain.GetValue()}] = true
+				if !covered(domain, patterns) {
+					return fmt.Errorf("%s lacks %s from %s", name, domain.GetValue(), member)
+				}
+			}
+		}
+		for _, domain := range aggregate {
+			if !covered(domain, memberPatterns) {
+				return fmt.Errorf("%s contains unexpected rule %s", name, domain.GetValue())
 			}
 		}
 	}

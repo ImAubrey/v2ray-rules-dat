@@ -200,7 +200,65 @@ def load_local_sources(manifest: Path) -> dict[str, Path]:
     return selected
 
 
-def download_and_compile(manifest: Path, output: Path, local_manifest: Path | None = None) -> dict:
+def merge_categories(manifest: Path, output: Path) -> dict:
+    data = json.loads(manifest.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+    if not isinstance(data, dict):
+        raise ValueError("the merge manifest must be a JSON object of category names and member lists")
+    groups = {}
+    for key, members in data.items():
+        name = key.lower()
+        if not TAG.fullmatch(name) or name == "all":
+            raise ValueError(f"invalid merged category: {key!r}")
+        if name in groups or (output / name).exists():
+            raise ValueError(f"duplicate merged category: {name}")
+        if not isinstance(members, list) or not members:
+            raise ValueError(f"{name} requires a non-empty member list")
+        selected = []
+        for member in members:
+            if not isinstance(member, str) or not TAG.fullmatch(member.lower()) or member.lower() == "all":
+                raise ValueError(f"invalid member of {name}: {member!r}")
+            member = member.lower()
+            if member not in selected:
+                selected.append(member)
+        groups[name] = selected
+
+    ordered = []
+    visiting = set()
+    visited = set()
+
+    def visit(name: str) -> None:
+        if name in visited:
+            return
+        if name in visiting:
+            raise ValueError(f"cyclic category merge: {name}")
+        visiting.add(name)
+        for member in groups[name]:
+            if member in groups:
+                visit(member)
+            else:
+                source = output / member
+                if not source.is_file() or not source.read_text(encoding="utf-8").strip():
+                    raise ValueError(f"{name} references missing or empty category: {member}")
+        visiting.remove(name)
+        visited.add(name)
+        ordered.append(name)
+
+    # Validate the complete graph before writing any aggregate.
+    for name in groups:
+        visit(name)
+    for name in ordered:
+        (output / name).write_text(
+            "".join(f"include:{member}\n" for member in groups[name]), encoding="utf-8"
+        )
+    return {
+        name: {"members": members, "tag": f"ext:block-list.dat:{name}"}
+        for name, members in groups.items()
+    }
+
+
+def download_and_compile(
+    manifest: Path, output: Path, local_manifest: Path | None = None, merge_manifest: Path | None = None
+) -> dict:
     selected = load_sources(manifest)
     local_sources = load_local_sources(local_manifest) if local_manifest is not None else {}
     overlap = selected.keys() & local_sources.keys()
@@ -225,6 +283,8 @@ def download_and_compile(manifest: Path, output: Path, local_manifest: Path | No
                 "type": "local",
                 "path": str(path.relative_to(local_manifest.parent.resolve())),
             }
+        if merge_manifest is not None:
+            report["merges"] = merge_categories(merge_manifest, output)
         return report
 
 
@@ -234,7 +294,10 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("report", type=Path)
     parser.add_argument("--local-sources", type=Path, help="manifest of checked-in AdGuard lists")
+    parser.add_argument("--merges", type=Path, help="manifest of aggregate categories and their members")
     args = parser.parse_args()
-    report = json.dumps(download_and_compile(args.manifest, args.output, args.local_sources), indent=2)
+    report = json.dumps(
+        download_and_compile(args.manifest, args.output, args.local_sources, args.merges), indent=2
+    )
     args.report.write_text(report + "\n", encoding="utf-8")
     print(report)

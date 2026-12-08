@@ -48,7 +48,7 @@ jobs:
           trap 'rm -rf -- "$work"' EXIT
           python3 block-list/generate_bank.py community/data "$work/data" block-list/category-bank-legacy
           python3 block-list/compile_adguard_domains.py block-list/adguard-sources.json "$work/data" "$work/block-list-report.json" \
-            --local-sources block-list/extra-sources.json
+            --local-sources block-list/extra-sources.json --merges block-list/extra-merge.json
           (
             cd compiler
             go run ./ --datapath="$work/data" --outputpath="$work" --datname=block-list.dat --exportlists= --excludeattrs= --togfwlist=

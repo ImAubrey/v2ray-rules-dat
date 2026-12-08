@@ -10,6 +10,19 @@
 `rule/all.txt`；它是域名规则的可表达子集。
 这条构建链路使用 `block-list/`，不向默认 `geosite.dat` 导入额外规则。
 
+`ADGUARD-DOH` 使用 [Dibdot DoH-IP-blocklists](https://github.com/dibdot/DoH-IP-blocklists)
+的 `master/doh-domains.txt` 活跃域名表，替换此前从 Wiki 抓取的
+`jameshas/Public-DoH-Lists` 来源。该来源的主清单人工维护，
+输出区分活跃和失效域名。本仓库只导入域名表，保持纯域名输入的精确匹配范围，
+使用方式仍为 `ext:block-list.dat:adguard-doh`。
+
+构建在源转换和最终二进制校验两个阶段检查 `github.com`、`api.github.com`、
+`raw.githubusercontent.com`、`t.co`；任意规则匹配到这些保护域名即拒绝发布，
+保留上一份产物。检查结果记录在 `block-list-report.json` 的
+`protected_domains_checked` 中。这是保护关键业务域名的回归检查，
+不代表其他条目已逐个通过 DoH 协议验证。
+Dibdot 数据遵循 GPL-3.0，发布目录同时附带本仓库的 GPL-3.0 `LICENSE`。
+
 `ADGUARD-GITHUB` 在生成时会二次应用自身的 `-allow` 与
 `-important-allow` 白名单。域名相同，或任意一方是另一方的子域，
 就从普通及 important 拦截列表中移除整条拦截记录。例如：

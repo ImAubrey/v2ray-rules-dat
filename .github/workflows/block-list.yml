@@ -57,6 +57,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/block-list-publication"
           install -m 0644 "$work/block-list.dat" "$work/block-list-report.json" "$RUNNER_TEMP/block-list-publication/"
           install -m 0644 block-list/licenses/proxyware-community-MIT.txt "$RUNNER_TEMP/block-list-publication/proxyware-community-MIT.txt"
+          install -m 0644 LICENSE "$RUNNER_TEMP/block-list-publication/LICENSE"
           cd "$RUNNER_TEMP/block-list-publication"
           sha256sum block-list.dat > block-list.dat.sha256sum
       - name: Publish the block-list snapshot
@@ -68,7 +69,7 @@ jobs:
           trap 'rm -rf -- "$index_dir"' EXIT
           export GIT_INDEX_FILE="$index_dir/index"
           git read-tree --empty
-          git -C "$output" --git-dir="$GITHUB_WORKSPACE/.git" --work-tree="$output" add -- block-list.dat block-list.dat.sha256sum block-list-report.json proxyware-community-MIT.txt
+          git -C "$output" --git-dir="$GITHUB_WORKSPACE/.git" --work-tree="$output" add -- block-list.dat block-list.dat.sha256sum block-list-report.json proxyware-community-MIT.txt LICENSE
           tree=$(git write-tree)
           branch=refs/heads/block-list
           previous=$(git ls-remote --refs origin "$branch" | cut -f1)

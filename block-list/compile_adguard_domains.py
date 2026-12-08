@@ -22,6 +22,7 @@ CATEGORIES = (
 TAG = re.compile(r"[a-z0-9][a-z0-9_-]*", re.ASCII)
 DOMAIN = re.compile(r"[a-z0-9_-]{1,63}(?:\.[a-z0-9_-]{1,63})+", re.ASCII)
 INLINE_COMMENT = re.compile(r"\s+#")
+DOH_PROTECTED_DOMAINS = ("github.com", "api.github.com", "raw.githubusercontent.com", "t.co")
 
 
 def hostname(value: str) -> str | None:
@@ -151,6 +152,24 @@ def apply_allow_overrides(categories: dict[str, set[str]]) -> dict:
     }
 
 
+def verify_doh_protected_domains(categories: dict[str, set[str]]) -> list[str]:
+    for category in ("block", "important-block"):
+        for record in categories[category]:
+            kind, _, pattern = record.partition(":")
+            for target in DOH_PROTECTED_DOMAINS:
+                if kind == "full":
+                    matches = target == pattern
+                elif kind == "domain":
+                    matches = target == pattern or target.endswith("." + pattern)
+                elif kind == "regexp":
+                    matches = re.search(pattern, target) is not None
+                else:
+                    raise ValueError(f"cannot validate DoH rule: {record}")
+                if matches:
+                    raise ValueError(f"adguard-doh rule {record!r} blocks protected domain {target}")
+    return list(DOH_PROTECTED_DOMAINS)
+
+
 def compile_categories(source: Path, output: Path, name: str) -> dict:
     disabled = disabled_rules(source)
     categories = {category: set() for category in CATEGORIES}
@@ -175,6 +194,9 @@ def compile_categories(source: Path, output: Path, name: str) -> dict:
             # Publishing a missing/empty blocking category would invalidate
             # existing consumers; retain the previous successful publication.
             raise ValueError(f"{name} has no block rules after allow overrides")
+    protected_domains = None
+    if name.lower() == "adguard-doh":
+        protected_domains = verify_doh_protected_domains(categories)
     output.mkdir(parents=True, exist_ok=True)
     tags = {}
     records = {}
@@ -203,6 +225,8 @@ def compile_categories(source: Path, output: Path, name: str) -> dict:
     }
     if override_report is not None:
         report["allow_overrides"] = override_report
+    if protected_domains is not None:
+        report["protected_domains_checked"] = protected_domains
     return report
 
 

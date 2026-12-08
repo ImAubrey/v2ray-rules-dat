@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"regexp"
 	"strings"
 
 	"github.com/v2fly/v2ray-core/v5/app/router/routercommon"
@@ -96,6 +97,40 @@ func verifyAllowOverrides(name string, tags map[string][]*routercommon.Domain) e
 	return nil
 }
 
+func verifyProtectedDomains(name string, protected []string, tags map[string][]*routercommon.Domain) error {
+	if len(protected) == 0 {
+		return nil
+	}
+	for _, suffix := range []string{"", "-IMPORTANT-BLOCK"} {
+		for _, domain := range tags[strings.ToUpper(name)+suffix] {
+			value := domain.GetValue()
+			for _, target := range protected {
+				var matches bool
+				switch domain.GetType() {
+				case routercommon.Domain_RootDomain:
+					matches = target == value || strings.HasSuffix(target, "."+value)
+				case routercommon.Domain_Full:
+					matches = target == value
+				case routercommon.Domain_Plain:
+					matches = strings.Contains(target, value)
+				case routercommon.Domain_Regex:
+					pattern, err := regexp.Compile(value)
+					if err != nil {
+						return err
+					}
+					matches = pattern.MatchString(target)
+				default:
+					return fmt.Errorf("%s has an unsupported protected-domain rule", name)
+				}
+				if matches {
+					return fmt.Errorf("%s rule %q blocks protected domain %s", name, value, target)
+				}
+			}
+		}
+	}
+	return nil
+}
+
 func verify(file, reportPath string) error {
 	raw, err := os.ReadFile(file)
 	if err != nil {
@@ -144,6 +179,7 @@ func verify(file, reportPath string) error {
 			AllowOverrides *struct {
 				Policy string `json:"policy"`
 			} `json:"allow_overrides"`
+			ProtectedDomains []string `json:"protected_domains_checked"`
 		} `json:"sources"`
 		Merges map[string]struct {
 			Members []string `json:"members"`
@@ -167,6 +203,9 @@ func verify(file, reportPath string) error {
 			if err := verifyAllowOverrides(name, tags); err != nil {
 				return err
 			}
+		}
+		if err := verifyProtectedDomains(name, source.ProtectedDomains, tags); err != nil {
+			return err
 		}
 	}
 	for name, merge := range report.Merges {

@@ -11,6 +11,7 @@ include:stripe
 include:unionpay
 keyword:.pay
 keyword:.wallet
+perfops.byte-test.com
 360.cn
 adguard.com
 adguard-dns.com

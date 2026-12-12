@@ -1,0 +1,141 @@
+{
+  "provider_entries": [
+    {
+      "host": "www.abstractapi.com",
+      "root": "abstractapi.com"
+    },
+    {
+      "host": "apiip.net",
+      "root": "apiip.net"
+    },
+    {
+      "host": "www.bigdatacloud.com",
+      "root": "bigdatacloud.com"
+    },
+    {
+      "host": "country.is",
+      "root": "country.is"
+    },
+    {
+      "host": "www.findip.net",
+      "root": "findip.net"
+    },
+    {
+      "host": "www.geojs.io",
+      "root": "geojs.io"
+    },
+    {
+      "host": "www.geoplugin.com",
+      "root": "geoplugin.com"
+    },
+    {
+      "host": "hackmyip.com",
+      "root": "hackmyip.com"
+    },
+    {
+      "host": "ip-api.com",
+      "root": "ip-api.com"
+    },
+    {
+      "host": "ip-api.io",
+      "root": "ip-api.io"
+    },
+    {
+      "host": "ip2geo.dev",
+      "root": "ip2geo.dev"
+    },
+    {
+      "host": "www.ip2location.com",
+      "root": "ip2location.com"
+    },
+    {
+      "host": "ip99.com",
+      "root": "ip99.com"
+    },
+    {
+      "host": "ipapi.co",
+      "root": "ipapi.co"
+    },
+    {
+      "host": "ipapi.com",
+      "root": "ipapi.com"
+    },
+    {
+      "host": "ipfind.io",
+      "root": "ipfind.io"
+    },
+    {
+      "host": "ipgeolocation.io",
+      "root": "ipgeolocation.io"
+    },
+    {
+      "host": "ipgeolocationapi.io",
+      "root": "ipgeolocationapi.io"
+    },
+    {
+      "host": "ipguardian.net",
+      "root": "ipguardian.net"
+    },
+    {
+      "host": "www.ipify.org",
+      "root": "ipify.org"
+    },
+    {
+      "host": "ipinfo.io",
+      "root": "ipinfo.io"
+    },
+    {
+      "host": "www.ipinfodb.com",
+      "root": "ipinfodb.com"
+    },
+    {
+      "host": "ipkit.dev",
+      "root": "ipkit.dev"
+    },
+    {
+      "host": "iplogs.com",
+      "root": "iplogs.com"
+    },
+    {
+      "host": "ipscanner.io",
+      "root": "ipscanner.io"
+    },
+    {
+      "host": "ipsnapshot.com",
+      "root": "ipsnapshot.com"
+    },
+    {
+      "host": "ipstack.com",
+      "root": "ipstack.com"
+    },
+    {
+      "host": "ipwhois.io",
+      "root": "ipwhois.io"
+    },
+    {
+      "host": "ipwhois.net",
+      "root": "ipwhois.net"
+    },
+    {
+      "host": "www.myip.com",
+      "root": "myip.com"
+    },
+    {
+      "host": "myiprightnow.com",
+      "root": "myiprightnow.com"
+    },
+    {
+      "host": "www.networkdatalabs.com",
+      "root": "networkdatalabs.com"
+    },
+    {
+      "host": "docs.vpndetection.io",
+      "root": "vpndetection.io"
+    }
+  ],
+  "readme_blob_sha": "fc7bc1f10523c33c693b47c8635ed66f6fb916bc",
+  "repository": "public-apis/public-apis",
+  "revision": "f86ce9e6f5fb9f6617a174aa8d06324bb9c29f64",
+  "source_rows": 38,
+  "source_url": "https://github.com/public-apis/public-apis/blob/f86ce9e6f5fb9f6617a174aa8d06324bb9c29f64/README.md"
+}

@@ -21,7 +21,7 @@ class WebsiteOnlyTests(unittest.TestCase):
         self.assertTrue(all(line.startswith(("#","full:")) for line in result.splitlines()))
 
     def test_removes_public_api_and_same_host_mixed_services(self):
-        inputs=["ipinfo.io","ifconfig.me","ifconfig.co","ipify.org","icanhazip.com","ident.me","ip.sb","country.is","ip-api.com","abstractapi.com","dadata.ru","httpbin.org","addr.tools","51degrees.com","ippure.com",MARKER]
+        inputs=["ipinfo.io","ifconfig.me","ifconfig.co","ipify.org","icanhazip.com","ident.me","ip.sb","country.is","ip-api.com","abstractapi.com","dadata.ru","httpbin.org","addr.tools","51degrees.com","iprisk.top","ippure.com",MARKER]
         result,report=self.filter(inputs)
         self.assertEqual([x for x in result.splitlines() if not x.startswith('#')],["full:ippure.com","full:www.ippure.com"])
         self.assertEqual(report['candidate_requests'],0)

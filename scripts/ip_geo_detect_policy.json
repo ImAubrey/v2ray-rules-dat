@@ -348,6 +348,7 @@
     "iplogs.com",
     "ipqualityscore.com",
     "ipregistry.co",
+    "iprisk.top",
     "ipscanner.io",
     "ipsnapshot.com",
     "ipstack.com",
@@ -403,6 +404,10 @@
     {
       "url": "https://github.com/51Degrees/rust",
       "reason": "The provider supplies device detection and IP intelligence services."
+    },
+    {
+      "url": "https://github.com/iprisk-top/iprisk-top",
+      "reason": "The official project offers browser checks together with API keys, credits, batch jobs, usage and billing on the same host; preserve the shared API host."
     }
   ]
 }

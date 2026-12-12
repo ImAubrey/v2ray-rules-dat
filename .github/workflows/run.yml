@@ -211,9 +211,13 @@ jobs:
             './community/data/gfw' \
             './community/data/geolocation-!cn'
 
-      - name: Generate ALL geosite category
+      - name: Narrow IP detection category to browser query sites
         run: |
           python3 -m unittest discover -s scripts -p 'test_*.py'
+          python3 scripts/filter_ip_geo_detect.py ./community/data/category-ip-geo-detect
+
+      - name: Generate ALL geosite category
+        run: |
           python3 scripts/generate_all.py ./community/data
 
       - name: Build geosite.dat file

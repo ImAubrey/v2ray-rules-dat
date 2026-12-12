@@ -131,7 +131,7 @@ Dibdot 数据遵循 GPL-3.0，发布目录同时附带本仓库的 GPL-3.0 `LICE
 
 - 基于 [@v2fly/domain-list-community/data](https://github.com/v2fly/domain-list-community/tree/master/data) 数据，通过仓库 [@Loyalsoldier/domain-list-custom](https://github.com/Loyalsoldier/domain-list-custom) 生成
 - `geosite:all`：构建时自动汇总最终保留的全部分类，包含本仓库的自定义分类。只引用未被其他分类完整包含的顶层分类，减少重复规则。`geosite:!all` 是 acore 等支持 GeoSite 反选的路由器对该分类取反；只有目标域名时才能按 GeoSite 分类。
-- IP 检测相关站点直接使用上游 [`geosite:category-ip-geo-detect`](https://github.com/v2fly/domain-list-community/blob/master/data/category-ip-geo-detect)，保留上游的域名后缀、`full:` 精确主机及属性标记，并随现有构建更新；本仓库不再维护额外的自建 IP 检测名单。
+- 本仓库的 `geosite:category-ip-geo-detect` 在[上游数据](https://github.com/v2fly/domain-list-community/blob/master/data/category-ip-geo-detect)基础上生成保守的“查询网站”视图：构建时由 [`scripts/filter_ip_geo_detect.py`](scripts/filter_ip_geo_detect.py) 应用[过滤策略](scripts/ip_geo_detect_policy.json)，排除公开 API 目录已标注的服务商、IP 回显/混用服务、内部 API/探测段及不明确条目，移除 IPv6/接口类 include，仅保留网站型命名与明确网页例外。保留的入口全部编译为 `full:` 精确主机，普通站点包含原主机及 `www` 入口，不扩大到 `api.*` 等子域，保留原有属性；不恢复额外的自建 IP 分类。域名层面无法区分同主机上的网页和 API 路径，已知兼用主机优先放行，因此可能少拦部分兼用网站。该策略基于公开目录、上游注释和常规命名规则，未逐站验证所有业务，不能保证未知兼用服务已全部识别。只有使用本仓库发布的 DAT 才有此裁剪；其它分类不做删改，`ALL` 汇总裁剪后的全部类别，不能当作网站专用集合使用。
 - **加入大量中国大陆域名、Apple 域名和 Google 域名**：
   - [@felixonmars/dnsmasq-china-list/accelerated-domains.china.conf](https://github.com/felixonmars/dnsmasq-china-list/blob/master/accelerated-domains.china.conf) 加入到 `geosite:china-list` 和 `geosite:cn` 类别中
   - [@felixonmars/dnsmasq-china-list/apple.china.conf](https://github.com/felixonmars/dnsmasq-china-list/blob/master/apple.china.conf) 加入到 `geosite:geolocation-!cn` 类别中（如希望本文件中的 Apple 域名直连，请参考下面 [geosite 的 Routing 配置方式](https://github.com/Loyalsoldier/v2ray-rules-dat#geositedat-1)）
@@ -164,8 +164,8 @@ Dibdot 数据遵循 GPL-3.0，发布目录同时附带本仓库的 GPL-3.0 `LICE
   - [https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download/geoip.dat](https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download/geoip.dat)
   - [https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/geoip.dat](https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/geoip.dat)
 - **geosite.dat**：
-  - [https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download/geosite.dat](https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download/geosite.dat)
-  - [https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/geosite.dat](https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/geosite.dat)
+  - [https://github.com/ImAubrey/v2ray-rules-dat/releases/latest/download/geosite.dat](https://github.com/ImAubrey/v2ray-rules-dat/releases/latest/download/geosite.dat)
+  - [https://cdn.jsdelivr.net/gh/ImAubrey/v2ray-rules-dat@release/geosite.dat](https://cdn.jsdelivr.net/gh/ImAubrey/v2ray-rules-dat@release/geosite.dat)
 - **直连域名列表 direct-list.txt**：
   - [https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/direct-list.txt](https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/direct-list.txt)
   - [https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/direct-list.txt](https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/direct-list.txt)

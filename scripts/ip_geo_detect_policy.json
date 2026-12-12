@@ -1,0 +1,408 @@
+{
+  "version": 1,
+  "description": "Conservative website-only narrowing of upstream category-ip-geo-detect; no candidate probing.",
+  "api_catalog": {
+    "repository": "public-apis/public-apis",
+    "revision": "f86ce9e6f5fb9f6617a174aa8d06324bb9c29f64",
+    "readme_blob_sha": "fc7bc1f10523c33c693b47c8635ed66f6fb916bc",
+    "source_url": "https://github.com/public-apis/public-apis/blob/f86ce9e6f5fb9f6617a174aa8d06324bb9c29f64/README.md",
+    "license_file": "licenses/public-apis-MIT.txt",
+    "provider_entries": [
+      {
+        "name": "IPstack",
+        "host": "ipstack.com",
+        "root": "ipstack.com",
+        "url": "https://ipstack.com/?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo-Best-sellers",
+        "description": "Locate and Identify Website Visitors by IP Address"
+      },
+      {
+        "name": "IPstack MCP",
+        "host": "ipstack.com",
+        "root": "ipstack.com",
+        "url": "https://ipstack.com/mcp",
+        "description": "IP geolocation, threat and timezone lookups for agents"
+      },
+      {
+        "name": "IPWhois.net Blacklist",
+        "host": "ipwhois.net",
+        "root": "ipwhois.net",
+        "url": "https://ipwhois.net/blacklist/docs",
+        "description": "Community IP blacklist to check and report abusive IP addresses"
+      },
+      {
+        "name": "ipfind.io",
+        "host": "ipfind.io",
+        "root": "ipfind.io",
+        "url": "https://ipfind.io",
+        "description": "Geographic location of an IP address or any domain name along with some other useful information"
+      },
+      {
+        "name": "IPify",
+        "host": "www.ipify.org",
+        "root": "ipify.org",
+        "url": "https://www.ipify.org/",
+        "description": "A simple IP Address API"
+      },
+      {
+        "name": "IPinfo",
+        "host": "ipinfo.io",
+        "root": "ipinfo.io",
+        "url": "https://ipinfo.io/developers",
+        "description": "Another simple IP Address API"
+      },
+      {
+        "name": "MY IP",
+        "host": "www.myip.com",
+        "root": "myip.com",
+        "url": "https://www.myip.com/api-docs/",
+        "description": "Get IP address information"
+      },
+      {
+        "name": "MyIPRightNow",
+        "host": "myiprightnow.com",
+        "root": "myiprightnow.com",
+        "url": "https://myiprightnow.com",
+        "description": "Public IP address with network, location, and connection details"
+      },
+      {
+        "name": "IPstack",
+        "host": "ipstack.com",
+        "root": "ipstack.com",
+        "url": "https://ipstack.com/?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo-Best-sellers",
+        "description": "Locate and identify website visitors by IP address"
+      },
+      {
+        "name": "ipapi.com",
+        "host": "ipapi.com",
+        "root": "ipapi.com",
+        "url": "https://ipapi.com/?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo-Best-sellers",
+        "description": "Real-time Geolocation & Reverse IP Lookup REST API"
+      },
+      {
+        "name": "Apiip",
+        "host": "apiip.net",
+        "root": "apiip.net",
+        "url": "https://apiip.net/",
+        "description": "Get location information by IP address"
+      },
+      {
+        "name": "BigDataCloud",
+        "host": "www.bigdatacloud.com",
+        "root": "bigdatacloud.com",
+        "url": "https://www.bigdatacloud.com/docs",
+        "description": "Provides fast and accurate IP geolocation APIs along with security checks and confidence area"
+      },
+      {
+        "name": "Country",
+        "host": "country.is",
+        "root": "country.is",
+        "url": "http://country.is/",
+        "description": "Get your visitor's country from their IP"
+      },
+      {
+        "name": "FindIP",
+        "host": "www.findip.net",
+        "root": "findip.net",
+        "url": "https://www.findip.net/Docs/api-response",
+        "description": "IP geolocation with VPN, proxy, Tor, datacenter and malicious IP detection, free"
+      },
+      {
+        "name": "GeoJS",
+        "host": "www.geojs.io",
+        "root": "geojs.io",
+        "url": "https://www.geojs.io/",
+        "description": "IP geolocation with ChatOps integration"
+      },
+      {
+        "name": "geoPlugin",
+        "host": "www.geoplugin.com",
+        "root": "geoplugin.com",
+        "url": "https://www.geoplugin.com",
+        "description": "IP geolocation and currency conversion"
+      },
+      {
+        "name": "HackMyIP",
+        "host": "hackmyip.com",
+        "root": "hackmyip.com",
+        "url": "https://hackmyip.com/api",
+        "description": "IP geolocation, ISP and privacy/VPN scoring, email breach checks, DNS and WHOIS lookups"
+      },
+      {
+        "name": "IP Address Details",
+        "host": "ipinfo.io",
+        "root": "ipinfo.io",
+        "url": "https://ipinfo.io/",
+        "description": "Find geolocation with ip address"
+      },
+      {
+        "name": "ip-api",
+        "host": "ip-api.com",
+        "root": "ip-api.com",
+        "url": "https://ip-api.com/docs",
+        "description": "Find location with IP address or domain"
+      },
+      {
+        "name": "IP-API.io",
+        "host": "ip-api.io",
+        "root": "ip-api.io",
+        "url": "https://ip-api.io",
+        "description": "IP geolocation with VPN/proxy/Tor detection, reputation and risk score"
+      },
+      {
+        "name": "IP Geolocation",
+        "host": "www.abstractapi.com",
+        "root": "abstractapi.com",
+        "url": "https://www.abstractapi.com/ip-geolocation-api",
+        "description": "Geolocate website visitors from their IPs"
+      },
+      {
+        "name": "IP2Location",
+        "host": "www.ip2location.com",
+        "root": "ip2location.com",
+        "url": "https://www.ip2location.com/web-service/ip2location",
+        "description": "IP geolocation web service to get more than 55 parameters"
+      },
+      {
+        "name": "IP2Proxy",
+        "host": "www.ip2location.com",
+        "root": "ip2location.com",
+        "url": "https://www.ip2location.com/web-service/ip2proxy",
+        "description": "Detect proxy and VPN using IP address"
+      },
+      {
+        "name": "ip2geo.dev",
+        "host": "ip2geo.dev",
+        "root": "ip2geo.dev",
+        "url": "https://ip2geo.dev",
+        "description": "Programmatically convert IP addresses into geolocation data"
+      },
+      {
+        "name": "IP99",
+        "host": "ip99.com",
+        "root": "ip99.com",
+        "url": "https://ip99.com/api",
+        "description": "IP geolocation with proxy, VPN and datacenter risk and the age of the evidence"
+      },
+      {
+        "name": "ipapi.co",
+        "host": "ipapi.co",
+        "root": "ipapi.co",
+        "url": "https://ipapi.co/api/#introduction",
+        "description": "Find IP address location information"
+      },
+      {
+        "name": "ipgeolocation",
+        "host": "ipgeolocation.io",
+        "root": "ipgeolocation.io",
+        "url": "https://ipgeolocation.io/",
+        "description": "IP Geolocation AP with free plan 30k requests per month"
+      },
+      {
+        "name": "ipgeolocationapi",
+        "host": "ipgeolocationapi.io",
+        "root": "ipgeolocationapi.io",
+        "url": "https://ipgeolocationapi.io/docs",
+        "description": "IP geolocation with ASN, timezone, currency and threat data, 5,000 keyless calls a day"
+      },
+      {
+        "name": "IPInfoDB",
+        "host": "www.ipinfodb.com",
+        "root": "ipinfodb.com",
+        "url": "https://www.ipinfodb.com/api",
+        "description": "Free Geolocation tools and APIs for country, region, city and time zone lookup by IP address"
+      },
+      {
+        "name": "IPKit",
+        "host": "ipkit.dev",
+        "root": "ipkit.dev",
+        "url": "https://ipkit.dev/docs",
+        "description": "IP lookup with location, ASN/ISP and VPN/proxy/Tor signals"
+      },
+      {
+        "name": "IPSnapshot",
+        "host": "ipsnapshot.com",
+        "root": "ipsnapshot.com",
+        "url": "https://ipsnapshot.com/ip-lookup-api",
+        "description": "IP geolocation, ASN and ISP, plus VPN, datacenter and Tor detection for IPv4 and IPv6"
+      },
+      {
+        "name": "ipstack",
+        "host": "ipstack.com",
+        "root": "ipstack.com",
+        "url": "https://ipstack.com/",
+        "description": "Locate and identify website visitors by IP address"
+      },
+      {
+        "name": "ipwhois",
+        "host": "ipwhois.io",
+        "root": "ipwhois.io",
+        "url": "https://ipwhois.io/documentation",
+        "description": "IP geolocation with country, city, coordinates, ISP, timezone and flag data"
+      },
+      {
+        "name": "Network Data Labs",
+        "host": "www.networkdatalabs.com",
+        "root": "networkdatalabs.com",
+        "url": "https://www.networkdatalabs.com/docs",
+        "description": "IP geolocation with accuracy radius, ASN, and flags for Tor exits, known VPN networks and hosting"
+      },
+      {
+        "name": "IPGuardian",
+        "host": "ipguardian.net",
+        "root": "ipguardian.net",
+        "url": "https://ipguardian.net/docs",
+        "description": "Check IP addresses against 140+ public threat intelligence blocklists"
+      },
+      {
+        "name": "IPLogs",
+        "host": "iplogs.com",
+        "root": "iplogs.com",
+        "url": "https://iplogs.com/docs",
+        "description": "Free VPN, proxy, Tor and datacenter IP detection. 13 sources, active probing"
+      },
+      {
+        "name": "IPScanner",
+        "host": "ipscanner.io",
+        "root": "ipscanner.io",
+        "url": "https://ipscanner.io/api-documentation",
+        "description": "IP network class (residential, mobile, hosting, VPN, residential proxy, Tor) with a confidence score"
+      },
+      {
+        "name": "VPNDetection",
+        "host": "docs.vpndetection.io",
+        "root": "vpndetection.io",
+        "url": "https://docs.vpndetection.io/api",
+        "description": "Check whether an IPv4 or IPv6 address belongs to VPN infrastructure, no key needed"
+      }
+    ]
+  },
+  "internal_api_marker": "Subdomains/internal api used for ip-geo-detect",
+  "website_host_exceptions": [
+    "ip.net.coffee",
+    "ip.skk.moe"
+  ],
+  "service_domains": [
+    "51degrees.com",
+    "abstractapi.com",
+    "addr.tools",
+    "api-bdc.io",
+    "api-bdc.net",
+    "apiip.ir",
+    "apiip.net",
+    "apivoid.com",
+    "bigdatacloud.co",
+    "bigdatacloud.com",
+    "bigdatacloud.net",
+    "bulkgeoip.com",
+    "canhazip.com",
+    "check-host.cc",
+    "check-host.cn",
+    "check-host.eu",
+    "check-host.net",
+    "country.is",
+    "criminalip.io",
+    "dadata.ru",
+    "db-ip.com",
+    "findip.net",
+    "fraudguard.io",
+    "fraudlogix.com",
+    "freegeoip.app",
+    "freegeoip.io",
+    "freeipapi.app",
+    "freeipapi.com",
+    "geojs.io",
+    "geolocation-db.com",
+    "geoplugin.com",
+    "geoplugin.net",
+    "getipintel.com",
+    "hackertarget.com",
+    "hackmyip.com",
+    "httpbin.org",
+    "icanhazip.com",
+    "ident.me",
+    "ifconfig.co",
+    "ifconfig.me",
+    "ip-api.com",
+    "ip-api.io",
+    "ip.echoip.de",
+    "ip.sb",
+    "ip2geo.dev",
+    "ip2location.com",
+    "ip2proxy.com",
+    "ip99.com",
+    "ipapi.co",
+    "ipapi.com",
+    "ipapi.io",
+    "ipapi.is",
+    "ipdata.co",
+    "ipdata.com",
+    "ipfind.io",
+    "ipgeolocation.io",
+    "ipgeolocationapi.io",
+    "ipguardian.net",
+    "ipify.org",
+    "ipinfo.app",
+    "ipinfo.io",
+    "ipinfodb.com",
+    "ipkit.dev",
+    "iplogs.com",
+    "ipqualityscore.com",
+    "ipregistry.co",
+    "ipscanner.io",
+    "ipsnapshot.com",
+    "ipstack.com",
+    "ipwho.is",
+    "ipwhois.io",
+    "ipwhois.net",
+    "myexternalip.com",
+    "myip.com",
+    "myiprightnow.com",
+    "networkdatalabs.com",
+    "scamalytics.com",
+    "seeip.org",
+    "spur.us",
+    "vpnapi.io",
+    "vpndetection.io",
+    "vpndetection.net",
+    "vpnmentor.com",
+    "whoisxmlapi.com"
+  ],
+  "service_host_patterns": [
+    "^(?:api|geo|geoip|json|curl|echo|raw|sdk|status|download|downloads|docs|developer)\\.",
+    "^(?:ifconfig|ifcfg|icanhazip|canhazip|ident|ipify|curlmyip|curlip|echoip|wgetip|jsonip|telize|myip|myipv4|myipv6|getip|getmyip|get-ipv4|get-ipv6|get-my-ip|get-my-ipv6|ip2geo|ip2country|ip2location|ip2proxy|ipapi|apiip|ip-api|freegeoip|freeipapi|geoip|geoipl|ipintel|country)\\.",
+    "^ip\\.[^.]+$",
+    "(?:^|[.-])(?:api|curl|json|sdk)(?:[.-]|$)",
+    "^(?:checkip|check-ip|outboundip|publicip|plainip|myipaddress)\\."
+  ],
+  "website_host_patterns": [
+    "^(?:[0-9]+ip[0-9]*|ip[0-9]+)\\.",
+    "^ip[-]?(?:addr|adress|adres|address|adresi|check|checker|chaxun|chicken|jiance|lookup|location|score|risk|security|test|tool|toushi|query|pure|ok|qc|see|track)[a-z0-9-]*\\.",
+    "^(?:what|whats|check[-]?(?:my[-]?)?(?:public[-]?)?ip|show[-]?(?:my[-]?)?(?:public[-]?)?ip|findmyip|see(?:my)?ip|seemyip|vermiip|viewip|whois|wie|wasist|cual|monip|adresse|address|hvaer|hvader|wanip|whereip|whereami|where-am-i|tu-ip)[a-z0-9-]*\\.",
+    "^(?:browserleaks|browserscan|dnsleak|cleanip|ippure|ipure|ping0|pingip|whoer|whatileak|deviceinfo)[a-z0-9-]*\\."
+  ],
+  "no_www_alias_prefixes": [
+    "ip",
+    "myip",
+    "checkip",
+    "ipv4",
+    "ipv6"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/brianshea2/addr.tools",
+      "reason": "The root also hosts dynamic DNS and ACME helpers."
+    },
+    {
+      "url": "https://github.com/postmanlabs/httpbin",
+      "reason": "The host is a general HTTP testing API, not only an IP lookup page."
+    },
+    {
+      "url": "https://github.com/hflabs/dadata-py",
+      "reason": "The provider supplies general data cleansing and business APIs."
+    },
+    {
+      "url": "https://github.com/51Degrees/rust",
+      "reason": "The provider supplies device detection and IP intelligence services."
+    }
+  ]
+}

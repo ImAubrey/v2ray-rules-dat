@@ -211,10 +211,18 @@ jobs:
             './community/data/gfw' \
             './community/data/geolocation-!cn'
 
+      - name: Test GeoSite generation
+        run: python3 -m unittest discover -s scripts -p 'test_*.py'
+
+      - name: Refresh IP providers from Public APIs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/refresh_ip_api_catalog.py ./community/data/category-ip-geo-detect "$RUNNER_TEMP/ip-geo-api-catalog.json"
+
       - name: Split IP query websites and Public APIs providers
         run: |
-          python3 -m unittest discover -s scripts -p 'test_*.py'
-          python3 scripts/filter_ip_geo_detect.py ./community/data/category-ip-geo-detect
+          python3 scripts/filter_ip_geo_detect.py ./community/data/category-ip-geo-detect --catalog "$RUNNER_TEMP/ip-geo-api-catalog.json"
 
       - name: Generate ALL geosite category
         run: |
@@ -230,6 +238,7 @@ jobs:
           install -Dp ./geoip.dat ./publish/geoip.dat
           install -Dp ./geoip.dat.sha256sum ./publish/geoip.dat.sha256sum
           install -Dp ./custom/publish/geosite.dat ./publish/geosite.dat
+          install -m 0644 "$RUNNER_TEMP/ip-geo-api-catalog.json" ./publish/
           install -p {proxy,direct,reject}-tld-list.txt ./publish/
           install -p {proxy,direct,reject}-list.txt ./publish/
           install -p {china-list,gfw,greatfire,win-spy,win-update,win-extra}.txt ./publish/

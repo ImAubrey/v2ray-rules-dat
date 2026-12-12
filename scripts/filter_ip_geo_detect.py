@@ -130,8 +130,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("data_file",type=Path)
     parser.add_argument("--policy",type=Path,default=DEFAULT_POLICY)
+    parser.add_argument("--catalog", type=Path, help="Public APIs snapshot for this build")
     args = parser.parse_args()
     policy = json.loads(args.policy.read_text(encoding="utf-8"))
+    if args.catalog is not None:
+        policy["api_catalog"] = json.loads(args.catalog.read_text(encoding="utf-8"))
     report = build_categories(args.data_file, policy)
     print(json.dumps(report,ensure_ascii=False,sort_keys=True))
 

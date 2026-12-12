@@ -133,7 +133,8 @@ Dibdot 数据遵循 GPL-3.0，发布目录同时附带本仓库的 GPL-3.0 `LICE
 - `geosite:all`：构建时自动汇总最终保留的全部分类，包含本仓库的自定义分类。只引用未被其他分类完整包含的顶层分类，减少重复规则。`geosite:!all` 是 acore 等支持 GeoSite 反选的路由器对该分类取反；只有目标域名时才能按 GeoSite 分类。
 - 本仓库的 [IP 分类构建脚本](scripts/filter_ip_geo_detect.py) 从[上游 IP 检测规则](https://github.com/v2fly/domain-list-community/blob/master/data/category-ip-geo-detect)生成两个独立分类。只想屏蔽查询网页时，拦截规则只引用 `geosite:category-ip-geo-detect`。`geosite:all` 会汇总两个分类。
   - `geosite:category-ip-geo-detect` 用于 IP 查询网站。保留网页入口的 `full:` 精确主机和属性，排除已知 API、回显、混用服务、内部探测和用途不明的条目。网站按上游注释和命名规则筛选，未逐站验证。
-  - `geosite:category-ip-geo-api` 用于 IP 查询服务商。只收录[过滤策略](scripts/ip_geo_detect_policy.json)中 `api_catalog.provider_entries` 所列服务商与上游直接域名规则的交集，保留上游后缀、精确匹配和属性。目录取自 [Public APIs 固定版本](https://github.com/public-apis/public-apis/blob/f86ce9e6f5fb9f6617a174aa8d06324bb9c29f64/README.md)，更新目录需刷新策略快照。每次构建都会重新计算交集，其他被排除的域名不会自动加入。
+  - `geosite:category-ip-geo-api` 用于 IP 查询服务商。每次构建时，[刷新脚本](scripts/refresh_ip_api_catalog.py)读取 [Public APIs](https://github.com/public-apis/public-apis) 的最新 README，从表格名称或说明中提取含 IP、IPv4、IPv6、GeoIP 或 geolocation 的记录，与 V2Fly 的直接域名规则取交集。脚本只解析目录，不访问条目中的网址。相同服务商去重，保留上游后缀、精确匹配和属性。其余被排除的域名不会自动加入。
+  - [发布快照](https://github.com/ImAubrey/v2ray-rules-dat/releases/latest/download/ip-geo-api-catalog.json)记录目录提交、文件校验值和本次使用的服务商域名。刷新失败、数据为空或原有服务商减少超过四分之一时，构建会告警并沿用上次发布的快照。首次没有快照且刷新失败时使用[内置目录](scripts/ip_geo_detect_policy.json)。若上次快照无法读取或校验，构建停止，以免覆盖已发布的数据。
   - 服务商后缀会覆盖其子域，例如 `ipify.org` 包含 `api.ipify.org`。同一服务商的官网和其他产品也可能命中，GeoSite 无法按 URL 路径区分网页和 API。使用这两个分类需加载[本仓库发布的 geosite.dat](https://github.com/ImAubrey/v2ray-rules-dat/releases/latest/download/geosite.dat)。
 - **加入大量中国大陆域名、Apple 域名和 Google 域名**：
   - [@felixonmars/dnsmasq-china-list/accelerated-domains.china.conf](https://github.com/felixonmars/dnsmasq-china-list/blob/master/accelerated-domains.china.conf) 加入到 `geosite:china-list` 和 `geosite:cn` 类别中

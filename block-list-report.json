@@ -133,9 +133,9 @@
       }
     },
     "adguard-doh": {
-      "input_sha256": "1d359079c513b05f5caee819b974785c7a838a9f6ab31e1639a7838bedeae17d",
+      "input_sha256": "996953aeb72911f8b19dc5f1ee160a964cae6cad9bd6e8bbc5aac4f985ed8139",
       "category_records": {
-        "adguard-doh": 1399
+        "adguard-doh": 1406
       },
       "skipped_rules": {},
       "tags": {

@@ -96,13 +96,18 @@
       "records": 1381
     },
     {
+      "source": "category-pcdn.txt",
+      "sha256": "d3543979fa4519aec97a606408d43f437e487aeb5481a48bbda03ee9bd26258e",
+      "records": 10
+    },
+    {
       "source": "mylist.txt",
       "sha256": "cf2b72ff232c8b0ca1db402adbd672a5d57608449c9c4ec33cceda610381a3eb",
       "records": 143
     }
   ],
   "unique": {
-    "domain": 1636402,
+    "domain": 1636411,
     "regex": 1678,
     "hosts": 33409,
     "modify": 18905

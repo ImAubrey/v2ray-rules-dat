@@ -143,12 +143,12 @@
       }
     },
     "adguard-github": {
-      "input_sha256": "050e98621b716fe7403bc21d881d69b5787f6d268bd7c96c86b036a773ba6e80",
+      "input_sha256": "a3fd7c2e72553ab8dabff6999c1670e078dc6e2ccb08f3602ff6618441f8a0b3",
       "category_records": {
         "adguard-github-important-allow": 19,
         "adguard-github-important-block": 12,
         "adguard-github-allow": 150,
-        "adguard-github": 1668984
+        "adguard-github": 1668993
       },
       "skipped_rules": {
         "badfilter": 2,

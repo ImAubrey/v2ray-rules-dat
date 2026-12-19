@@ -86,8 +86,64 @@
         "path": "adguard/single-custom-list.txt"
       }
     },
+    "category-pcdn-xy": {
+      "input_sha256": "ba0903442cefcddbeead15f5e1369c5eb5b4c8efc5db128185ac18e2dd937497",
+      "category_records": {
+        "category-pcdn-xy": 4
+      },
+      "skipped_rules": {},
+      "tags": {
+        "block": "ext:block-list.dat:category-pcdn-xy"
+      },
+      "source": {
+        "type": "local",
+        "path": "extra-data/pcdn/xy.txt"
+      }
+    },
+    "category-pcdn-tencent": {
+      "input_sha256": "236b869fe7145250620c76949d4cb804fa5d2420f75a99fa8b8e6ef628667689",
+      "category_records": {
+        "category-pcdn-tencent": 2
+      },
+      "skipped_rules": {},
+      "tags": {
+        "block": "ext:block-list.dat:category-pcdn-tencent"
+      },
+      "source": {
+        "type": "local",
+        "path": "extra-data/pcdn/tencent.txt"
+      }
+    },
+    "category-pcdn-baidu": {
+      "input_sha256": "cff1291a23b3586cf9101524630ece7cec72ed29b293914ac5fd386f68c0dc76",
+      "category_records": {
+        "category-pcdn-baidu": 2
+      },
+      "skipped_rules": {},
+      "tags": {
+        "block": "ext:block-list.dat:category-pcdn-baidu"
+      },
+      "source": {
+        "type": "local",
+        "path": "extra-data/pcdn/baidu.txt"
+      }
+    },
+    "category-pcdn-bilibili": {
+      "input_sha256": "366d10b6fde2ee81c4585e7a3a5381f052e282f9cec30b1d20ceec7bdcc32632",
+      "category_records": {
+        "category-pcdn-bilibili": 2
+      },
+      "skipped_rules": {},
+      "tags": {
+        "block": "ext:block-list.dat:category-pcdn-bilibili"
+      },
+      "source": {
+        "type": "local",
+        "path": "extra-data/pcdn/bilibili.txt"
+      }
+    },
     "adguard-github": {
-      "input_sha256": "5fdd6a919f23ffd88248ce4cc8fc5335d7e54a92bdd9333a57b26572e1cca293",
+      "input_sha256": "050e98621b716fe7403bc21d881d69b5787f6d268bd7c96c86b036a773ba6e80",
       "category_records": {
         "adguard-github-important-allow": 19,
         "adguard-github-important-block": 12,
@@ -101,7 +157,7 @@
         "exception_regex": 6,
         "modifiers": 8589,
         "regex": 3765,
-        "unsupported_pattern": 7071
+        "unsupported_pattern": 7072
       },
       "tags": {
         "important-allow": "ext:block-list.dat:adguard-github-important-allow",
@@ -210,6 +266,15 @@
         "proxyware-community"
       ],
       "tag": "ext:block-list.dat:category-proxyware-all"
+    },
+    "category-pcdn": {
+      "members": [
+        "category-pcdn-xy",
+        "category-pcdn-tencent",
+        "category-pcdn-baidu",
+        "category-pcdn-bilibili"
+      ],
+      "tag": "ext:block-list.dat:category-pcdn"
     }
   }
 }

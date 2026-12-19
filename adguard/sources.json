@@ -22,13 +22,13 @@
     },
     {
       "source": "https://easylist-downloads.adblockplus.org/antiadblockfilters.txt",
-      "sha256": "d2eaf40ee3a43b17eb0e285de4729fa9d8d4ba39cf321636832ecdd9b5c48da7",
+      "sha256": "a952fb6255b28292f318d32102a16469122cf060a8f2ec2d71649e712e707ccc",
       "records": 2976
     },
     {
       "source": "https://easylist.to/easylist/easyprivacy.txt",
-      "sha256": "3f55c15dba4b041325792c3987eeca742ead2a7656f960a6a6175a76a38015aa",
-      "records": 57107
+      "sha256": "4f88004e3afe0e4fd2462a6f910bbd5982f2444fe7d8d855bf1ab1c17db4e1a0",
+      "records": 57108
     },
     {
       "source": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_4.txt",
@@ -105,6 +105,6 @@
     "domain": 1636402,
     "regex": 1678,
     "hosts": 33409,
-    "modify": 18904
+    "modify": 18905
   }
 }

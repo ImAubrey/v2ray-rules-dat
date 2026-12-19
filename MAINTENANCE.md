@@ -4,7 +4,7 @@
 
 - 主库每天 22:00 UTC 计划构建。主库文件由 [run.yml](.github/workflows/run.yml) 上传至草稿。只有本地验证通过且 GitHub 上的附件名、上传状态、文件长度和 SHA-256 均匹配，才会将草稿发布为 Latest。保留 [GeoIP](https://github.com/ImAubrey/geoip/releases/latest/download/geoip.dat) 和 [GeoSite](https://github.com/ImAubrey/v2ray-rules-dat/releases/latest/download/geosite.dat) 的两个独立更新入口。不要把临时文件单独发布为 Latest。
 - 外置库每天 22:17 UTC 计划构建。工作流将同一轮的 [block-list.dat](https://raw.githubusercontent.com/ImAubrey/v2ray-rules-dat/block-list/block-list.dat)、校验文件、报告及 [AdGuard 文本](https://github.com/ImAubrey/v2ray-rules-dat/tree/block-list/adguard) 放入同一个提交。所有订阅源都必须成功，发现空源、网页错误、关键分类缺失或 t.co 被拦截时停止发布。生成器使用精确去重，保留原始修饰符和例外。下载来源和摘要见 `adguard/sources.json`。
-- 两条产物分支以现有提交为父提交，常规快进推送。旧仓库使用自己的 GitHub Actions 读取此仓库的公开输出，按计划同步，也支持手动运行。先核对本仓发布成功，再运行镜像。同步不需要跨仓写令牌。主仓修改后镜像在下一次成功同步时生效。
+- 两条产物分支以现有提交为父提交，常规快进推送。[Meta 订阅镜像](https://github.com/ImAubrey/custom-meta-rule/actions/workflows/sync.yml) 用原仓 Actions 同步。[AdGuard 镜像](https://github.com/ImAubrey/AdGuard-Rule/blob/main/scripts/sync-adguard.sh) 由外部定时任务每四小时检查一次，读取本仓公开输出，使用原镜像的 Git 身份提交。主仓无须持有其他仓库的写令牌。源数据变更会在下一次成功构建和同步后生效。
 - 需要回滚时，回退对应的源变更并重建。紧急情况下把上一个核验完整的 Release 恢复为 Latest，并将此前通过校验的分支文件按新提交重新发布。客户端仍使用原订阅地址。不要重写分支历史。
 
 ## 来源与边界

@@ -1,6 +1,11 @@
 name: Build external block-list
 on:
   workflow_dispatch:
+    inputs:
+      mirror_only:
+        description: Sync the latest verified snapshot without rebuilding
+        type: boolean
+        default: false
   schedule:
     - cron: "17 22 * * *"
   push:
@@ -14,13 +19,16 @@ on:
       - ".github/workflows/block-list.yml"
 
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: block-list-publication
   cancel-in-progress: false
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/master' && !inputs.mirror_only
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -43,3 +51,78 @@ jobs:
         run: bash scripts/build_block_list.sh community/data "$RUNNER_TEMP/block-list-publication"
       - name: Publish one verified snapshot
         run: bash scripts/publish_snapshot.sh block-list "$RUNNER_TEMP/block-list-publication"
+
+  mirror:
+    name: Sync verified subscriptions to AdGuard-Rule
+    needs: build
+    if: >-
+      !cancelled() && github.repository == 'ImAubrey/v2ray-rules-dat' &&
+      github.ref == 'refs/heads/master' &&
+      (needs.build.result == 'success' ||
+       (github.event_name == 'workflow_dispatch' && inputs.mirror_only && needs.build.result == 'skipped'))
+    environment: adguard-mirror
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Read the published snapshot
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: block-list
+          path: source
+          sparse-checkout: adguard
+          persist-credentials: false
+      - name: Read the mirror without write credentials
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          repository: ImAubrey/AdGuard-Rule
+          ref: main
+          path: mirror
+          persist-credentials: false
+      - name: Validate all eight files and prepare a fast-forward commit
+        id: prepare
+        shell: bash
+        run: |
+          set -euo pipefail
+          export LC_ALL=C
+          files=(rule/{all,adgh,domain,regex,hosts,modify,mylist}.txt single-custom-list.txt)
+          (
+            cd source/adguard
+            [[ -d rule && ! -L rule && -f SHA256SUMS && ! -L SHA256SUMS ]]
+            for file in "${files[@]}"; do
+              [[ -f "$file" && -s "$file" && ! -L "$file" ]]
+            done
+            sha256sum "${files[@]}" | sort > "$RUNNER_TEMP/actual"
+            sort SHA256SUMS | diff -u - "$RUNNER_TEMP/actual"
+          )
+          [[ -d mirror/rule && ! -L mirror/rule ]]
+          for file in "${files[@]}" SHA256SUMS; do
+            [[ ! -L "mirror/$file" && ! -d "mirror/$file" ]]
+            install -m 0644 "source/adguard/$file" "mirror/$file"
+          done
+          cd mirror
+          sha256sum -c SHA256SUMS
+          git add -- "${files[@]}" SHA256SUMS
+          if git diff --cached --quiet; then
+            echo "All subscriptions already match the published snapshot"
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -qm "Sync verified AdGuard filters from $(git -C ../source rev-parse --short HEAD)"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Push only to ImAubrey/AdGuard-Rule main
+        if: steps.prepare.outputs.changed == 'true'
+        working-directory: mirror
+        shell: bash
+        env:
+          DEPLOY_KEY: ${{ secrets.ADGUARD_MIRROR_DEPLOY_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          dir=$(mktemp -d /dev/shm/adguard.XXXXXXXX)
+          trap 'rm -f -- "$dir/key" "$dir/known_hosts"; rmdir "$dir"' EXIT
+          printf '%s\n' "${DEPLOY_KEY:?Missing mirror deploy key}" > "$dir/key"
+          unset DEPLOY_KEY
+          # GitHub's published Ed25519 host key. Never trust an unverified key scan.
+          echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$dir/known_hosts"
+          export GIT_SSH_COMMAND="ssh -F /dev/null -i $dir/key -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o HostKeyAlgorithms=ssh-ed25519 -o UserKnownHostsFile=$dir/known_hosts -o GlobalKnownHostsFile=/dev/null"
+          git -c core.hooksPath=/dev/null push git@github.com:ImAubrey/AdGuard-Rule.git HEAD:refs/heads/main

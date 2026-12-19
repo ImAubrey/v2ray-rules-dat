@@ -1,0 +1,4 @@
+! Tencent Video Android 9.05.06.32669. PeerLogin and P2P NAT.
+! Keep shared STUN, statistics, regular video and CDN hosts out.
+apd-vodp2plogin.teg.tencent-cloud.net
+apd-vodp2pnat.teg.tencent-cloud.net

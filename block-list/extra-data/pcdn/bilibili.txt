@@ -1,0 +1,3 @@
+! Bilibili Android 9.24.0. Exact tracker and the dedicated MCDN zone.
+ks-sh-tracker-02.biliapi.net
+||mcdn.bilivideo.cn^

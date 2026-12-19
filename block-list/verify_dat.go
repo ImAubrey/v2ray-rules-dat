@@ -159,6 +159,20 @@ func verify(file, reportPath string) error {
 	if err := verifyProtectedDomains("ADGUARD-GITHUB", []string{"t.co"}, tags); err != nil {
 		return err
 	}
+	// An unregistered or overbroad PCDN union must never replace a
+	// snapshot already referenced by a production firewall.
+	if len(tags["CATEGORY-PCDN"]) == 0 {
+		return fmt.Errorf("missing category-pcdn aggregate")
+	}
+	if err := verifyProtectedDomains("CATEGORY-PCDN", []string{
+		"music.163.com", "m801.music.126.net", "d3.music.126.net", "xycdn.com",
+		"pan.baidu.com", "d.pcs.baidu.com", "videopan.baidu.com",
+		"v.qq.com", "vv.video.qq.com", "stun.qqlive.qq.com", "apd-pcdnvodstat.teg.tencent-cloud.net",
+		"api.bilibili.com", "api.live.bilibili.com", "tracker.chat.bilibili.com", "stun.chat.bilibili.com",
+		"bilivideo.cn", "www.douyin.com", "v9.douyinvod.com", "www.youku.com", "www.iqiyi.com",
+	}, tags); err != nil {
+		return err
+	}
 	bank := make(map[domainKey]bool)
 	for _, domain := range tags["CATEGORY-BANK"] {
 		bank[domainKey{domain.GetType(), domain.GetValue()}] = true

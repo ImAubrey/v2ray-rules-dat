@@ -1,0 +1,6 @@
+! XYVodSDK wymusic_3.0.34.8. Tracker and XYP NAT endpoints.
+! Only sd-gl was confirmed in a live scheduling response.
+sd-gl.xinqiucc.com
+seeds-open.xinqiucc.com
+sd-glsky.xycdn.com
+xyp-n.kuiniuca.com

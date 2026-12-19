@@ -8,6 +8,7 @@
 | GeoSite 自定义分类 | [cust-data](cust-data) | `geosite.dat`，自动计入 `ALL` |
 | AdGuard 聚合来源、手写例外 | [upstreams.txt](block-list/adguard/upstreams.txt)、[mylist.txt](block-list/adguard/mylist.txt) | `ext:block-list.dat:adguard-github` 和 [AdGuard 文本镜像](https://github.com/ImAubrey/AdGuard-Rule/tree/main/rule) |
 | 独立私人规则 | [single-custom-list.txt](block-list/adguard/single-custom-list.txt) | `ext:block-list.dat:adguard-aubrey-custom` |
+| PCDN 专用调度与边缘节点 | [厂商列表](block-list/extra-data/pcdn) | `ext:block-list.dat:category-pcdn` |
 | 代理及带宽共享分类 | [extra-data](block-list/extra-data)、[extra-sources.json](block-list/extra-sources.json) | [外置库](https://github.com/ImAubrey/v2ray-rules-dat/tree/block-list) |
 | 原有日本银行及 CDN 文本订阅 | [rules/compat](rules/compat) | [custom-meta-rule 镜像](https://github.com/ImAubrey/custom-meta-rule) |
 
@@ -49,6 +50,30 @@ Dibdot 数据遵循 GPL-3.0，发布目录同时附带本仓库的 GPL-3.0 `LICE
 白名单分类继续发布供审计；`block-list-report.json` 的
 `allow_overrides` 记录删除数量和样例。其他来源不套用此策略。
 
+### PCDN 专用分类
+
+[外置库](https://raw.githubusercontent.com/ImAubrey/v2ray-rules-dat/block-list/block-list.dat)和[校验文件](https://raw.githubusercontent.com/ImAubrey/v2ray-rules-dat/block-list/block-list.dat.sha256sum)的订阅地址保持不变。使用 `ext:block-list.dat:category-pcdn` 选取下列四组的并集，也可以只选一家。分类不并入 `adguard-github`、`category-proxyware-all` 或默认 `geosite.dat`。
+
+| 分类 | 已核实范围 |
+| --- | --- |
+| [CATEGORY-PCDN-XY](block-list/extra-data/pcdn/xy.txt) | 星域 XYVodSDK 的调度和 XYP NAT 专用主机 |
+| [CATEGORY-PCDN-TENCENT](block-list/extra-data/pcdn/tencent.txt) | 腾讯视频 PeerLogin 和 P2P NAT 服务 |
+| [CATEGORY-PCDN-BAIDU](block-list/extra-data/pcdn/baidu.txt) | 百度网盘种子和 POP 调度 |
+| [CATEGORY-PCDN-BILIBILI](block-list/extra-data/pcdn/bilibili.txt) | B 站播放器 Tracker 和 MCDN 专属域 |
+
+纯主机行只匹配完整域名。仅 `||mcdn.bilivideo.cn^` 覆盖根域及其子域。不要加入共享视频 API、整站 CDN、统计域名、通用 STUN 服务或短期住宅节点 IP。字节、阿里、爱奇艺仅有预留文件，没有已发布标签。确认专用域名后再登记来源、并集成员并更新测试。
+
+aCore 可在 `firewall.rules` 中分别匹配域名和协议。两条规则各自生效，无需同时命中。不限定 UDP，以覆盖 TCP 调度。协议标签依赖支持 PCDN 的内核及启用的全局嗅探器。部分程序可能共用这些专用服务，命中不能用于判断某用户正在上传。
+
+~~~json
+[
+  {"domain": ["ext:block-list.dat:category-pcdn"], "action": "block", "ruleTag": "block-pcdn-domain"},
+  {"protocol": ["pcdn"], "action": "block", "ruleTag": "block-pcdn-protocol"}
+]
+~~~
+
+### 代理与带宽共享
+
 新增分类如下，分类名不区分大小写：
 
 | 分类 | 范围 |
@@ -61,7 +86,7 @@ Dibdot 数据遵循 GPL-3.0，发布目录同时附带本仓库的 GPL-3.0 `LICE
 | `CATEGORY-COMPUTE-SHARING` | 原转发记录中的 Fluidstack、LoadTeam、Koii 算力或节点候选，独立于代理出口分类 |
 | `PROXYWARE-COMMUNITY` | 自动同步 Flo5k5/proxyware-blocklist；包含 SDK、商业代理、dVPN、DePIN 等混合条目，按需选择 |
 
-合并范围由 `block-list/extra-merge.json` 指定：
+下方是 [extra-merge.json](block-list/extra-merge.json) 中的代理与带宽共享合并项。
 
 ~~~json
 {

@@ -4,5 +4,9 @@
   "category-dvpn-exit": "extra-data/dvpn-exit.txt",
   "category-proxy-provider": "extra-data/proxy-provider.txt",
   "category-compute-sharing": "extra-data/compute-sharing.txt",
-  "adguard-aubrey-custom": "adguard/single-custom-list.txt"
+  "adguard-aubrey-custom": "adguard/single-custom-list.txt",
+  "category-pcdn-xy": "extra-data/pcdn/xy.txt",
+  "category-pcdn-tencent": "extra-data/pcdn/tencent.txt",
+  "category-pcdn-baidu": "extra-data/pcdn/baidu.txt",
+  "category-pcdn-bilibili": "extra-data/pcdn/bilibili.txt"
 }

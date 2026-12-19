@@ -6,5 +6,11 @@
     "category-proxy-provider",
     "category-compute-sharing",
     "proxyware-community"
+  ],
+  "category-pcdn": [
+    "category-pcdn-xy",
+    "category-pcdn-tencent",
+    "category-pcdn-baidu",
+    "category-pcdn-bilibili"
   ]
 }

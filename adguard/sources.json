@@ -22,12 +22,12 @@
     },
     {
       "source": "https://easylist-downloads.adblockplus.org/antiadblockfilters.txt",
-      "sha256": "6cf0e10f58d6d4e43ce60286f40751dd8d9a2ba740c2781e7ea052ae4d17aa35",
+      "sha256": "d2eaf40ee3a43b17eb0e285de4729fa9d8d4ba39cf321636832ecdd9b5c48da7",
       "records": 2976
     },
     {
       "source": "https://easylist.to/easylist/easyprivacy.txt",
-      "sha256": "83d002053bc30ddf9f11655cbbe848799b6d63a75acb45b9681dfe9239d6a2c2",
+      "sha256": "3f55c15dba4b041325792c3987eeca742ead2a7656f960a6a6175a76a38015aa",
       "records": 57107
     },
     {

@@ -1,6 +1,18 @@
-# 简介
+# 域名规则维护入口
 
-[**V2Ray**](https://github.com/v2fly/v2ray-core) 路由规则文件加强版，可代替 V2Ray 官方 `geoip.dat` 和 `geosite.dat`，适用于 [V2Ray](https://github.com/v2fly/v2ray-core)、[Xray-core](https://github.com/XTLS/Xray-core)、[mihomo](https://github.com/MetaCubeX/mihomo/tree/Meta)、[hysteria](https://github.com/apernet/hysteria)、[Trojan-Go](https://github.com/p4gefau1t/trojan-go)、[leaf](https://github.com/eycorsican/leaf)。使用 GitHub Actions 北京时间每天早上 6 点自动构建，保证规则最新。
+主分支 `master` 统一管理域名数据和生成器。IP、ASN、MMDB 由 [ImAubrey/geoip](https://github.com/ImAubrey/geoip) 独立维护。现有的文件名、分支和客户端标签保持兼容。
+
+| 想修改的规则 | 唯一维护位置 | 发布位置 |
+| --- | --- | --- |
+| 默认直连、代理、广告的增删 | [rules/overrides](rules/overrides) | [主库 Release](https://github.com/ImAubrey/v2ray-rules-dat/releases/latest) 和 [release 分支](https://github.com/ImAubrey/v2ray-rules-dat/tree/release) |
+| GeoSite 自定义分类 | [cust-data](cust-data) | `geosite.dat`，自动计入 `ALL` |
+| AdGuard 聚合来源、手写例外 | [upstreams.txt](block-list/adguard/upstreams.txt)、[mylist.txt](block-list/adguard/mylist.txt) | `ext:block-list.dat:adguard-github` 和 [AdGuard 文本镜像](https://github.com/ImAubrey/AdGuard-Rule/tree/main/rule) |
+| 独立私人规则 | [single-custom-list.txt](block-list/adguard/single-custom-list.txt) | `ext:block-list.dat:adguard-aubrey-custom` |
+| 代理及带宽共享分类 | [extra-data](block-list/extra-data)、[extra-sources.json](block-list/extra-sources.json) | [外置库](https://github.com/ImAubrey/v2ray-rules-dat/tree/block-list) |
+| 原有日本银行及 CDN 文本订阅 | [rules/compat](rules/compat) | [custom-meta-rule 镜像](https://github.com/ImAubrey/custom-meta-rule) |
+
+普通广告组与 AdGuard 组仍为独立策略，一方的放行规则不影响另一方。兼容目录中的 CDN 关键词只用于独立订阅。
+[维护和回滚说明](MAINTENANCE.md) 记录了发布检查、来源和旧地址。
 
 ## 外置 extra 规则库（block-list.dat）
 
@@ -111,25 +123,11 @@ Dibdot 数据遵循 GPL-3.0，发布目录同时附带本仓库的 GPL-3.0 `LICE
 
 ### geoip.dat
 
-- 通过仓库 [@Loyalsoldier/geoip](https://github.com/Loyalsoldier/geoip) 生成
-- 默认使用 [MaxMind GeoLite2 Country CSV 数据](https://github.com/Loyalsoldier/geoip/blob/release/GeoLite2-Country-CSV.zip)生成各个国家和地区的 GeoIP 文件。所有可供使用的国家和地区 geoip 类别（如 `geoip:cn`，两位英文字母表示国家或地区），请查看：[https://www.iban.com/country-codes](https://www.iban.com/country-codes)
-- 中国大陆 (`geoip:cn`) IPv4 地址数据融合了 [IPIP.net](https://github.com/17mon/china_ip_list/blob/master/china_ip_list.txt) 和 [@gaoyifan/china-operator-ip](https://github.com/gaoyifan/china-operator-ip/blob/ip-lists/china.txt)
-- 中国大陆 (`geoip:cn`) IPv6 地址数据融合了 MaxMind GeoLite2 和 [@gaoyifan/china-operator-ip](https://github.com/gaoyifan/china-operator-ip/blob/ip-lists/china6.txt)
-- 新增类别（方便有特殊需求的用户使用）：
-  - `geoip:cloudflare`
-  - `geoip:cloudfront`
-  - `geoip:facebook`
-  - `geoip:fastly`
-  - `geoip:google`
-  - `geoip:netflix`
-  - `geoip:telegram`
-  - `geoip:twitter`
-
-> 希望定制 `geoip.dat` 文件？需要适用于其他代理软件的 GeoIP 格式文件？查看项目 [@Loyalsoldier/geoip](https://github.com/Loyalsoldier/geoip)。
+主构建从 [ImAubrey/geoip 的 release 分支](https://github.com/ImAubrey/geoip/tree/release) 下载 DAT 及校验文件，通过 SHA-256 检查后随域名库发布。IP 数据源和国家、ASN、云厂商、Anycast 分类见 [GeoIP 配置](https://github.com/ImAubrey/geoip/blob/master/config.json)。
 
 ### geosite.dat
 
-- 基于 [@v2fly/domain-list-community/data](https://github.com/v2fly/domain-list-community/tree/master/data) 数据，通过仓库 [@Loyalsoldier/domain-list-custom](https://github.com/Loyalsoldier/domain-list-custom) 生成
+- 使用 [V2Fly 社区数据](https://github.com/v2fly/domain-list-community/tree/master/data) 和仓内 [GeoSite 编译器](tools/geosite) 生成。
 - `geosite:all`：构建时自动汇总最终保留的全部分类，包含本仓库的自定义分类。只引用未被其他分类完整包含的顶层分类，减少重复规则。`geosite:!all` 是 acore 等支持 GeoSite 反选的路由器对该分类取反；只有目标域名时才能按 GeoSite 分类。
 - 本仓库的 [IP 分类构建脚本](scripts/filter_ip_geo_detect.py) 从[上游 IP 检测规则](https://github.com/v2fly/domain-list-community/blob/master/data/category-ip-geo-detect)生成两个独立分类。只想屏蔽查询网页时，拦截规则只引用 `geosite:category-ip-geo-detect`。`geosite:all` 会汇总两个分类。
   - `geosite:category-ip-geo-detect` 用于 IP 查询网站。保留网页入口的 `full:` 精确主机和属性，排除已知 API、回显、混用服务、内部探测和用途不明的条目。网站按上游注释和命名规则筛选，未逐站验证。
@@ -154,8 +152,7 @@ Dibdot 数据遵循 GPL-3.0，发布目录同时附带本仓库的 GPL-3.0 `LICE
   - [**慎用**] Windows 操作系统使用的系统升级域名 [@crazy-max/WindowsSpyBlocker/hosts/update.txt](https://github.com/crazy-max/WindowsSpyBlocker/blob/master/data/hosts/update.txt) 加入到 `geosite:win-update` 类别中
   - [**慎用**] Windows 操作系统附加的隐私跟踪域名 [@crazy-max/WindowsSpyBlocker/hosts/extra.txt](https://github.com/crazy-max/WindowsSpyBlocker/blob/master/data/hosts/extra.txt) 加入到 `geosite:win-extra` 类别中
   - 关于这三个类别的使用方式，请参考下面 [geosite 的 Routing 配置方式](https://github.com/Loyalsoldier/v2ray-rules-dat#geositedat-1)
-- **可添加自定义直连、代理和广告域名**：由于上游域名列表更新缓慢或缺失某些域名，所以引入**需要添加的域名**列表。[`hidden 分支`](https://github.com/Loyalsoldier/v2ray-rules-dat/tree/hidden)里的三个文件 `direct.txt`、`proxy.txt` 和 `reject.txt`，分别存放自定义的需要添加的直连、代理、广告域名，最终分别加入到 `geosite:cn`、`geosite:geolocation-!cn` 和 `geosite:category-ads-all` 类别中
-- **可移除自定义直连、代理和广告域名**：由于上游域名列表存在需要被移除的域名，所以引入**需要移除的域名**列表。[`hidden 分支`](https://github.com/Loyalsoldier/v2ray-rules-dat/tree/hidden)里的三个文件 `direct-need-to-remove.txt`、`proxy-need-to-remove.txt` 和 `reject-need-to-remove.txt`，分别存放自定义的需要从 `direct-list`（直连域名列表）、`proxy-list`（代理域名列表）和 `reject-list`（广告域名列表） 移除的域名
+- [rules/overrides](rules/overrides) 下的 `direct.txt`、`proxy.txt`、`reject.txt` 用于添加域名。对应的 `*-need-to-remove.txt` 用于从生成列表排除相同域名，不能覆盖其他列表中的父域规则。
 
 ## 规则文件下载地址
 
@@ -165,41 +162,41 @@ Dibdot 数据遵循 GPL-3.0，发布目录同时附带本仓库的 GPL-3.0 `LICE
 > *.sha256sum 为校验文件。
 
 - **geoip.dat**：
-  - [https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download/geoip.dat](https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download/geoip.dat)
-  - [https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/geoip.dat](https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/geoip.dat)
+  - [https://github.com/ImAubrey/v2ray-rules-dat/releases/latest/download/geoip.dat](https://github.com/ImAubrey/v2ray-rules-dat/releases/latest/download/geoip.dat)
+  - [https://cdn.jsdelivr.net/gh/ImAubrey/v2ray-rules-dat@release/geoip.dat](https://cdn.jsdelivr.net/gh/ImAubrey/v2ray-rules-dat@release/geoip.dat)
 - **geosite.dat**：
   - [https://github.com/ImAubrey/v2ray-rules-dat/releases/latest/download/geosite.dat](https://github.com/ImAubrey/v2ray-rules-dat/releases/latest/download/geosite.dat)
   - [https://cdn.jsdelivr.net/gh/ImAubrey/v2ray-rules-dat@release/geosite.dat](https://cdn.jsdelivr.net/gh/ImAubrey/v2ray-rules-dat@release/geosite.dat)
 - **直连域名列表 direct-list.txt**：
-  - [https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/direct-list.txt](https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/direct-list.txt)
-  - [https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/direct-list.txt](https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/direct-list.txt)
+  - [https://raw.githubusercontent.com/ImAubrey/v2ray-rules-dat/release/direct-list.txt](https://raw.githubusercontent.com/ImAubrey/v2ray-rules-dat/release/direct-list.txt)
+  - [https://cdn.jsdelivr.net/gh/ImAubrey/v2ray-rules-dat@release/direct-list.txt](https://cdn.jsdelivr.net/gh/ImAubrey/v2ray-rules-dat@release/direct-list.txt)
 - **代理域名列表 proxy-list.txt**：
-  - [https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/proxy-list.txt](https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/proxy-list.txt)
-  - [https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/proxy-list.txt](https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/proxy-list.txt)
+  - [https://raw.githubusercontent.com/ImAubrey/v2ray-rules-dat/release/proxy-list.txt](https://raw.githubusercontent.com/ImAubrey/v2ray-rules-dat/release/proxy-list.txt)
+  - [https://cdn.jsdelivr.net/gh/ImAubrey/v2ray-rules-dat@release/proxy-list.txt](https://cdn.jsdelivr.net/gh/ImAubrey/v2ray-rules-dat@release/proxy-list.txt)
 - **广告域名列表 reject-list.txt**：
-  - [https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/reject-list.txt](https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/reject-list.txt)
-  - [https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/reject-list.txt](https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/reject-list.txt)
+  - [https://raw.githubusercontent.com/ImAubrey/v2ray-rules-dat/release/reject-list.txt](https://raw.githubusercontent.com/ImAubrey/v2ray-rules-dat/release/reject-list.txt)
+  - [https://cdn.jsdelivr.net/gh/ImAubrey/v2ray-rules-dat@release/reject-list.txt](https://cdn.jsdelivr.net/gh/ImAubrey/v2ray-rules-dat@release/reject-list.txt)
 - **@felixonmars/dnsmasq-china-list 仓库收集的在中国大陆可直连的域名列表 china-list.txt**：
-  - [https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/china-list.txt](https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/china-list.txt)
-  - [https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/china-list.txt](https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/china-list.txt)
+  - [https://raw.githubusercontent.com/ImAubrey/v2ray-rules-dat/release/china-list.txt](https://raw.githubusercontent.com/ImAubrey/v2ray-rules-dat/release/china-list.txt)
+  - [https://cdn.jsdelivr.net/gh/ImAubrey/v2ray-rules-dat@release/china-list.txt](https://cdn.jsdelivr.net/gh/ImAubrey/v2ray-rules-dat@release/china-list.txt)
 - **Apple 在中国大陆可直连的域名列表 apple-cn.txt**：
-  - [https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/apple-cn.txt](https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/apple-cn.txt)
-  - [https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/apple-cn.txt](https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/apple-cn.txt)
+  - [https://raw.githubusercontent.com/ImAubrey/v2ray-rules-dat/release/apple-cn.txt](https://raw.githubusercontent.com/ImAubrey/v2ray-rules-dat/release/apple-cn.txt)
+  - [https://cdn.jsdelivr.net/gh/ImAubrey/v2ray-rules-dat@release/apple-cn.txt](https://cdn.jsdelivr.net/gh/ImAubrey/v2ray-rules-dat@release/apple-cn.txt)
 - **Google 在中国大陆可直连的域名列表 google-cn.txt**：
-  - [https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/google-cn.txt](https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/google-cn.txt)
-  - [https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/google-cn.txt](https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/google-cn.txt)
+  - [https://raw.githubusercontent.com/ImAubrey/v2ray-rules-dat/release/google-cn.txt](https://raw.githubusercontent.com/ImAubrey/v2ray-rules-dat/release/google-cn.txt)
+  - [https://cdn.jsdelivr.net/gh/ImAubrey/v2ray-rules-dat@release/google-cn.txt](https://cdn.jsdelivr.net/gh/ImAubrey/v2ray-rules-dat@release/google-cn.txt)
 - **GFWList 域名列表 gfw.txt**：
-  - [https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/gfw.txt](https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/gfw.txt)
-  - [https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/gfw.txt](https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/gfw.txt)
+  - [https://raw.githubusercontent.com/ImAubrey/v2ray-rules-dat/release/gfw.txt](https://raw.githubusercontent.com/ImAubrey/v2ray-rules-dat/release/gfw.txt)
+  - [https://cdn.jsdelivr.net/gh/ImAubrey/v2ray-rules-dat@release/gfw.txt](https://cdn.jsdelivr.net/gh/ImAubrey/v2ray-rules-dat@release/gfw.txt)
 - **Windows 操作系统使用的隐私跟踪域名列表 win-spy.txt**：
-  - [https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/win-spy.txt](https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/win-spy.txt)
-  - [https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/win-spy.txt](https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/win-spy.txt)
+  - [https://raw.githubusercontent.com/ImAubrey/v2ray-rules-dat/release/win-spy.txt](https://raw.githubusercontent.com/ImAubrey/v2ray-rules-dat/release/win-spy.txt)
+  - [https://cdn.jsdelivr.net/gh/ImAubrey/v2ray-rules-dat@release/win-spy.txt](https://cdn.jsdelivr.net/gh/ImAubrey/v2ray-rules-dat@release/win-spy.txt)
 - **Windows 操作系统使用的系统升级域名列表 win-update.txt**：
-  - [https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/win-update.txt](https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/win-update.txt)
-  - [https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/win-update.txt](https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/win-update.txt)
+  - [https://raw.githubusercontent.com/ImAubrey/v2ray-rules-dat/release/win-update.txt](https://raw.githubusercontent.com/ImAubrey/v2ray-rules-dat/release/win-update.txt)
+  - [https://cdn.jsdelivr.net/gh/ImAubrey/v2ray-rules-dat@release/win-update.txt](https://cdn.jsdelivr.net/gh/ImAubrey/v2ray-rules-dat@release/win-update.txt)
 - **Windows 操作系统使用的附加隐私跟踪域名列表 win-extra.txt**：
-  - [https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/win-extra.txt](https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/win-extra.txt)
-  - [https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/win-extra.txt](https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/win-extra.txt)
+  - [https://raw.githubusercontent.com/ImAubrey/v2ray-rules-dat/release/win-extra.txt](https://raw.githubusercontent.com/ImAubrey/v2ray-rules-dat/release/win-extra.txt)
+  - [https://cdn.jsdelivr.net/gh/ImAubrey/v2ray-rules-dat@release/win-extra.txt](https://cdn.jsdelivr.net/gh/ImAubrey/v2ray-rules-dat@release/win-extra.txt)
 
 ## 规则文件使用方式
 
@@ -248,7 +245,7 @@ Dibdot 数据遵循 GPL-3.0，发布目录同时附带本仓库的 GPL-3.0 `LICE
 ```yaml
 geodata-mode: true
 geox-url:
-  geoip: "https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/geoip.dat"
+  geoip: "https://cdn.jsdelivr.net/gh/ImAubrey/v2ray-rules-dat@release/geoip.dat"
 ```
 </details>
 

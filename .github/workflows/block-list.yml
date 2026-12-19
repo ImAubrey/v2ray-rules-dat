@@ -4,10 +4,13 @@ on:
   schedule:
     - cron: "17 22 * * *"
   push:
-    branches:
-      - master
+    branches: [master]
     paths:
       - "block-list/**"
+      - "tools/geosite/**"
+      - "tools/adguard/**"
+      - "scripts/build_block_list.sh"
+      - "scripts/publish_snapshot.sh"
       - ".github/workflows/block-list.yml"
 
 permissions:
@@ -19,64 +22,24 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - name: Checkout source lists and scripts
-        uses: actions/checkout@v5
-      - name: Checkout the GeoSite compiler
-        uses: actions/checkout@v5
-        with:
-          repository: ImAubrey/domain-list-custom
-          path: compiler
-          persist-credentials: false
+      - uses: actions/checkout@v5
       - name: Checkout community domain lists
         uses: actions/checkout@v5
         with:
           repository: v2fly/domain-list-community
           path: community
           persist-credentials: false
-      - name: Set up Go
-        uses: actions/setup-go@v6
+      - uses: actions/setup-go@v6
         with:
-          go-version-file: compiler/go.mod
-          cache-dependency-path: compiler/go.sum
-      - name: Test the list converters
-        run: python3 -B -m unittest discover -s block-list -p 'test_*.py'
-      - name: Compile and verify block-list.dat
-        shell: bash
+          go-version-file: tools/geosite/go.mod
+          cache-dependency-path: tools/geosite/go.sum
+      - name: Test converters
         run: |
-          work=$(mktemp -d "$RUNNER_TEMP/block-list.XXXXXX")
-          trap 'rm -rf -- "$work"' EXIT
-          python3 block-list/generate_bank.py community/data "$work/data" block-list/category-bank-legacy
-          python3 block-list/compile_adguard_domains.py block-list/adguard-sources.json "$work/data" "$work/block-list-report.json" \
-            --local-sources block-list/extra-sources.json --merges block-list/extra-merge.json
-          (
-            cd compiler
-            go run ./ --datapath="$work/data" --outputpath="$work" --datname=block-list.dat --exportlists= --excludeattrs= --togfwlist=
-            go run ../block-list/verify_dat.go "$work/block-list.dat" "$work/block-list-report.json"
-          )
-          mkdir -p "$RUNNER_TEMP/block-list-publication"
-          install -m 0644 "$work/block-list.dat" "$work/block-list-report.json" "$RUNNER_TEMP/block-list-publication/"
-          install -m 0644 block-list/licenses/proxyware-community-MIT.txt "$RUNNER_TEMP/block-list-publication/proxyware-community-MIT.txt"
-          install -m 0644 LICENSE "$RUNNER_TEMP/block-list-publication/LICENSE"
-          cd "$RUNNER_TEMP/block-list-publication"
-          sha256sum block-list.dat > block-list.dat.sha256sum
-      - name: Publish the block-list snapshot
-        shell: bash
-        run: |
-          set -euo pipefail
-          output="$RUNNER_TEMP/block-list-publication"
-          index_dir=$(mktemp -d "$RUNNER_TEMP/block-list-index.XXXXXX")
-          trap 'rm -rf -- "$index_dir"' EXIT
-          export GIT_INDEX_FILE="$index_dir/index"
-          git read-tree --empty
-          git -C "$output" --git-dir="$GITHUB_WORKSPACE/.git" --work-tree="$output" add -- block-list.dat block-list.dat.sha256sum block-list-report.json proxyware-community-MIT.txt LICENSE
-          tree=$(git write-tree)
-          branch=refs/heads/block-list
-          previous=$(git ls-remote --refs origin "$branch" | cut -f1)
-          parent=()
-          if [ -n "$previous" ]; then
-            git fetch --depth 1 origin "$branch"
-            parent=(-p "$(git rev-parse FETCH_HEAD)")
-          fi
-          commit=$(git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit-tree "$tree" "${parent[@]}" -m 'Publish block-list.dat')
-          git push origin "$commit:$branch"
+          python3 -B -m unittest discover -s block-list -p 'test_*.py'
+          python3 -B -m unittest discover -s tools/adguard -p 'test_*.py'
+      - name: Compile and verify filters and block-list.dat
+        run: bash scripts/build_block_list.sh community/data "$RUNNER_TEMP/block-list-publication"
+      - name: Publish one verified snapshot
+        run: bash scripts/publish_snapshot.sh block-list "$RUNNER_TEMP/block-list-publication"

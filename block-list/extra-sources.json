@@ -3,5 +3,6 @@
   "category-depin-bandwidth": "extra-data/depin-bandwidth.txt",
   "category-dvpn-exit": "extra-data/dvpn-exit.txt",
   "category-proxy-provider": "extra-data/proxy-provider.txt",
-  "category-compute-sharing": "extra-data/compute-sharing.txt"
+  "category-compute-sharing": "extra-data/compute-sharing.txt",
+  "adguard-aubrey-custom": "adguard/single-custom-list.txt"
 }

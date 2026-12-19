@@ -343,7 +343,8 @@ def merge_categories(manifest: Path, output: Path) -> dict:
 
 
 def download_and_compile(
-    manifest: Path, output: Path, local_manifest: Path | None = None, merge_manifest: Path | None = None
+    manifest: Path, output: Path, local_manifest: Path | None = None, merge_manifest: Path | None = None,
+    generated_adguard: Path | None = None,
 ) -> dict:
     selected = load_sources(manifest)
     local_sources = load_local_sources(local_manifest) if local_manifest is not None else {}
@@ -352,6 +353,10 @@ def download_and_compile(
         raise ValueError(f"duplicate remote/local GeoSite tags: {sorted(overlap)}")
     with TemporaryDirectory(prefix="adguard-lists-") as scratch:
         sources = dict(local_sources)
+        if generated_adguard is not None:
+            if "adguard-github" in selected or "adguard-github" in sources:
+                raise ValueError("duplicate generated tag: adguard-github")
+            sources["adguard-github"] = generated_adguard
         for name, url in selected.items():
             path = Path(scratch) / name
             subprocess.run(
@@ -362,6 +367,10 @@ def download_and_compile(
             )
             sources[name] = path
         report = compile_sources(sources, output)
+        if generated_adguard is not None:
+            report["sources"]["adguard-github"]["source"] = {
+                "type": "generated", "path": "adguard/rule/all.txt"
+            }
         for name, url in selected.items():
             report["sources"][name]["source"] = {"type": "https", "url": url}
         for name, path in local_sources.items():
@@ -381,9 +390,10 @@ if __name__ == "__main__":
     parser.add_argument("report", type=Path)
     parser.add_argument("--local-sources", type=Path, help="manifest of checked-in AdGuard lists")
     parser.add_argument("--merges", type=Path, help="manifest of aggregate categories and their members")
+    parser.add_argument("--generated-adguard", type=Path, help="freshly built AdGuard all.txt")
     args = parser.parse_args()
     report = json.dumps(
-        download_and_compile(args.manifest, args.output, args.local_sources, args.merges), indent=2
+        download_and_compile(args.manifest, args.output, args.local_sources, args.merges, args.generated_adguard), indent=2
     )
     args.report.write_text(report + "\n", encoding="utf-8")
     print(report)

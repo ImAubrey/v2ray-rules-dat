@@ -151,6 +151,14 @@ func verify(file, reportPath string) error {
 		}
 		tags[tag] = entry.GetDomain()
 	}
+	for _, name := range []string{"ADGUARD-GITHUB", "ADGUARD-AUBREY-CUSTOM", "ADGUARD-DOH", "CATEGORY-PROXYWARE-ALL"} {
+		if len(tags[name]) == 0 {
+			return fmt.Errorf("missing subscribed tag %s", name)
+		}
+	}
+	if err := verifyProtectedDomains("ADGUARD-GITHUB", []string{"t.co"}, tags); err != nil {
+		return err
+	}
 	bank := make(map[domainKey]bool)
 	for _, domain := range tags["CATEGORY-BANK"] {
 		bank[domainKey{domain.GetType(), domain.GetValue()}] = true

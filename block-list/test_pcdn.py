@@ -46,3 +46,44 @@ class PCDNTests(unittest.TestCase):
         for vendor in ("bytedance", "ali", "iqiyi"):
             self.assertNotIn("category-pcdn-" + vendor, sources)
             self.assertEqual(list(rules(BASE / "extra-data" / "pcdn" / (vendor + ".txt"))), [])
+
+
+class PCDNAdIntegrationTests(unittest.TestCase):
+    def test_ads_and_plain_text_share_one_policy(self):
+        from pcdn_ads import policy, add_geosite, write_lines
+        groups = policy()
+        with TemporaryDirectory() as td:
+            out = Path(td)
+            for name in ("category-ads", "category-ads-all"):
+                (out / name).write_text("ad.test")
+            reject = out / "reject.txt"
+            reject.write_text("ad.test\n")
+            deny = out / "deny"
+            deny.touch()
+            add_geosite(groups, out, reject, deny)
+            for name in ("category-ads", "category-ads-all"):
+                self.assertEqual((out / name).read_text(), "ad.test\ninclude:category-pcdn\n")
+            self.assertEqual(len((out / "category-pcdn").read_text().splitlines()), 4)
+            self.assertEqual(len(reject.read_text().splitlines()), 11)
+            self.assertEqual((out / "category-pcdn-bilibili").read_text().splitlines(),
+                             ["domain:mcdn.bilivideo.cn", "full:ks-sh-tracker-02.biliapi.net"])
+            adguard = out / "category-pcdn.txt"
+            write_lines(adguard, (v for group in groups.values() for v in group.values()))
+            self.assertEqual(set(adguard.read_text().splitlines()), set.union(*VENDORS.values()))
+
+    def test_ad_exclusion_does_not_erase_independent_rules(self):
+        from pcdn_ads import add_geosite, policy
+        with TemporaryDirectory() as td:
+            out = Path(td)
+            for name in ("category-ads", "category-ads-all", "reject.txt"):
+                (out / name).write_text("ad.test\n")
+            deny = out / "deny"
+            deny.write_text("sd-gl.xinqiucc.com\nxy.mcdn.bilivideo.cn\n")
+            add_geosite(policy(), out, out / "reject.txt", deny)
+            for name in ("category-ads", "category-ads-all", "reject.txt"):
+                ruleset = (out / name).read_text()
+                self.assertNotIn("include:category-pcdn", ruleset)
+                self.assertNotIn("sd-gl.xinqiucc.com", ruleset)
+                self.assertNotIn("mcdn.bilivideo.cn", ruleset)
+                self.assertIn("nj.t.bcsp2p.baidu.com", ruleset)
+            self.assertIn("sd-gl.xinqiucc.com", (out / "category-pcdn-xy").read_text())

@@ -6,12 +6,19 @@ on:
   push:
     branches:
       - master
-    paths-ignore:
-      - "**/README.md"
-      - "block-list/**"
-      - "tools/adguard/**"
-      - "rules/compat/**"
-      - ".github/workflows/block-list.yml"
+    paths:
+      - "**"
+      - "!**/README.md"
+      - "!block-list/**"
+      - "!tools/adguard/**"
+      - "!rules/compat/**"
+      - "!.github/workflows/block-list.yml"
+      - "block-list/extra-data/pcdn/**"
+      - "block-list/extra-sources.json"
+      - "block-list/extra-merge.json"
+      - "block-list/pcdn_ads.py"
+      - "block-list/compile_adguard_domains.py"
+      - "block-list/test_pcdn.py"
 permissions:
   contents: write
 concurrency:
@@ -157,6 +164,11 @@ jobs:
           curl -fsSL --retry 3 "$CATEGORY_DOH" | awk '{l=$0; sub(/\r$/,"",l); if(l~/^[[:space:]]*#/||l~/^[[:space:]]*$/){if(!s[l]++)print l; next} gsub(/^[ \t]+|[ \t]+$/,"",l); if(l~/^\./){sub(/^\./,"",l); l="domain:*." l} if(!s[l]++)print l}' | tee ./community/data/category-doh category-doh.txt
       - name: Import local GeoSite categories
         run: cp cust-data/* community/data/
+
+      - name: Include the same PCDN policy in both default ad categories
+        run: |
+          python3 -B -m unittest discover -s block-list -p 'test_pcdn.py'
+          python3 -B block-list/pcdn_ads.py --geosite community/data
 
       - name: Remove excluded geosite categories
         run: |

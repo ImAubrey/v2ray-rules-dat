@@ -5,7 +5,7 @@ branch="${1:?expected branch}"
 output="$(realpath "${2:?expected folder}")"
 case "$branch" in
   release) files=("$output"/*) ;;
-  block-list) files=("$output"/{LICENSE,proxyware-community-MIT.txt,block-list.dat,block-list.dat.sha256sum,block-list-report.json,adguard}) ;;
+  block-list) files=("$output"/{LICENSE,proxyware-community-MIT.txt,category-pcdn.txt,category-pcdn.txt.sha256sum,block-list.dat,block-list.dat.sha256sum,block-list-report.json,adguard}) ;;
   *) echo "Unexpected output branch: $branch" >&2; exit 1 ;;
 esac
 

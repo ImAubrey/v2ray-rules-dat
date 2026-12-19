@@ -8,7 +8,7 @@
 | GeoSite 自定义分类 | [cust-data](cust-data) | `geosite.dat`，自动计入 `ALL` |
 | AdGuard 聚合来源、手写例外 | [upstreams.txt](block-list/adguard/upstreams.txt)、[mylist.txt](block-list/adguard/mylist.txt) | `ext:block-list.dat:adguard-github` 和 [AdGuard 文本镜像](https://github.com/ImAubrey/AdGuard-Rule/tree/main/rule) |
 | 独立私人规则 | [single-custom-list.txt](block-list/adguard/single-custom-list.txt) | `ext:block-list.dat:adguard-aubrey-custom` |
-| PCDN 专用调度与边缘节点 | [厂商列表](block-list/extra-data/pcdn) | `ext:block-list.dat:category-pcdn` |
+| PCDN 专用调度与边缘节点 | [厂商列表](block-list/extra-data/pcdn) | 默认广告组、AdGuard 及独立 `category-pcdn` |
 | 代理及带宽共享分类 | [extra-data](block-list/extra-data)、[extra-sources.json](block-list/extra-sources.json) | [外置库](https://github.com/ImAubrey/v2ray-rules-dat/tree/block-list) |
 | 原有日本银行及 CDN 文本订阅 | [rules/compat](rules/compat) | [custom-meta-rule 镜像](https://github.com/ImAubrey/custom-meta-rule) |
 
@@ -21,7 +21,7 @@
 `ext:block-list.dat:<分类>` 引用。已有的 `ADGUARD-GITHUB` 是其中一个分类，
 来源是 [ImAubrey/AdGuard-Rule](https://github.com/ImAubrey/AdGuard-Rule) 的
 `rule/all.txt`；它是域名规则的可表达子集。
-这条构建链路使用 `block-list/`，不向默认 `geosite.dat` 导入额外规则。
+两条构建流程共用 PCDN 源清单，其他外置规则保持独立。
 
 `ADGUARD-DOH` 使用 [Dibdot DoH-IP-blocklists](https://github.com/dibdot/DoH-IP-blocklists)
 的 `master/doh-domains.txt` 活跃域名表，替换此前从 Wiki 抓取的
@@ -52,7 +52,11 @@ Dibdot 数据遵循 GPL-3.0，发布目录同时附带本仓库的 GPL-3.0 `LICE
 
 ### PCDN 专用分类
 
-[外置库](https://raw.githubusercontent.com/ImAubrey/v2ray-rules-dat/block-list/block-list.dat)和[校验文件](https://raw.githubusercontent.com/ImAubrey/v2ray-rules-dat/block-list/block-list.dat.sha256sum)的订阅地址保持不变。使用 `ext:block-list.dat:category-pcdn` 选取下列四组的并集，也可以只选一家。分类不并入 `adguard-github`、`category-proxyware-all` 或默认 `geosite.dat`。
+[外置库](https://raw.githubusercontent.com/ImAubrey/v2ray-rules-dat/block-list/block-list.dat)和[校验文件](https://raw.githubusercontent.com/ImAubrey/v2ray-rules-dat/block-list/block-list.dat.sha256sum)的订阅地址保持不变。使用 `ext:block-list.dat:category-pcdn` 选取下列四组的并集，也可以只选一家。默认广告库和 AdGuard 订阅包含 PCDN。无需重复添加相同的域名规则。只需要 PCDN 的用户可以单独订阅 [category-pcdn.txt](https://raw.githubusercontent.com/ImAubrey/v2ray-rules-dat/block-list/category-pcdn.txt)（[SHA-256](https://raw.githubusercontent.com/ImAubrey/v2ray-rules-dat/block-list/category-pcdn.txt.sha256sum)）。
+
+- `geosite:category-ads`、`geosite:category-ads-all` 和引用它们的汇总分类继承 PCDN。默认库也支持 `geosite:category-pcdn` 及四个子分类。`reject-list.txt` 继续输出纯主机名，使用该文件的工具自行决定匹配范围。
+- `ext:block-list.dat:adguard-github` 使用合并后的 `all.txt`，保留 AdGuard 放行覆盖规则。`all.txt`、`adgh.txt` 及 `domain.txt` 均含 PCDN 规则。
+- 默认库排除项和 AdGuard 的例外分别生效，独立的 PCDN 分类保留完整清单。单独启用专属阻断规则也会阻断广告组已放行的目标。如需统一放行，应在两个阻断规则前配置例外。代理与带宽共享组 `category-proxyware-all` 保持独立。
 
 | 分类 | 已核实范围 |
 | --- | --- |

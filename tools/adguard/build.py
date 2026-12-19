@@ -88,12 +88,14 @@ def export(buckets, output):
                     f.write(rule + "\n")
 
 
-def build(config, output):
+def build(config, output, pcdn=None):
     urls = read_urls(config / "upstreams.txt")
     with TemporaryDirectory() as tmp:
         sources = [(url, Path(tmp) / str(i)) for i, url in enumerate(urls)]
         with ThreadPoolExecutor(max_workers=5) as pool:
             list(pool.map(download, urls, (path for _, path in sources)))
+        if pcdn is not None:
+            sources.append(("category-pcdn.txt", pcdn))
         buckets, provenance = collect([*sources, ("mylist.txt", config / "mylist.txt")])
     if len(buckets["domain"]) < 1_000_000 or any(not rules for rules in buckets.values()):
         raise ValueError("refusing to replace the existing AdGuard lists with incomplete data")
@@ -109,5 +111,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("config", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--pcdn", type=Path, help="Validated PCDN policy in AdGuard DNS syntax")
     args = parser.parse_args()
-    build(args.config, args.output)
+    build(args.config, args.output, args.pcdn)

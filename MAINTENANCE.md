@@ -4,8 +4,16 @@
 
 - 主库每天 22:00 UTC 计划构建。主库文件由 [run.yml](.github/workflows/run.yml) 上传至草稿。只有本地验证通过且 GitHub 上的附件名、上传状态、文件长度和 SHA-256 均匹配，才会将草稿发布为 Latest。保留 [GeoIP](https://github.com/ImAubrey/geoip/releases/latest/download/geoip.dat) 和 [GeoSite](https://github.com/ImAubrey/v2ray-rules-dat/releases/latest/download/geosite.dat) 的两个独立更新入口。不要把临时文件单独发布为 Latest。
 - 外置库每天 22:17 UTC 计划构建。工作流将同一轮的 [block-list.dat](https://raw.githubusercontent.com/ImAubrey/v2ray-rules-dat/block-list/block-list.dat)、校验文件、报告及 [AdGuard 文本](https://github.com/ImAubrey/v2ray-rules-dat/tree/block-list/adguard) 放入同一个提交。所有订阅源都必须成功，发现空源、网页错误、关键分类缺失或 t.co 被拦截时停止发布。生成器使用精确去重，保留原始修饰符和例外。下载来源和摘要见 `adguard/sources.json`。
-- 两条产物分支以现有提交为父提交，常规快进推送。[Meta 订阅镜像](https://github.com/ImAubrey/custom-meta-rule/actions/workflows/sync.yml) 用原仓 Actions 同步。[AdGuard 镜像](https://github.com/ImAubrey/AdGuard-Rule/blob/main/scripts/sync-adguard.sh) 由外部定时任务每四小时检查一次，读取本仓公开输出，使用原镜像的 Git 身份提交。主仓无须持有其他仓库的写令牌。源数据变更会在下一次成功构建和同步后生效。
+- 两条产物分支以现有提交为父提交，常规快进推送。[Meta 订阅镜像](https://github.com/ImAubrey/custom-meta-rule/actions/workflows/sync.yml) 用原仓 Actions 同步。[AdGuard 镜像](https://github.com/ImAubrey/AdGuard-Rule) 由本仓的外置库工作流在快照发布成功后同步。
 - 需要回滚时，回退对应的源变更并重建。紧急情况下把上一个核验完整的 Release 恢复为 Latest，并将此前通过校验的分支文件按新提交重新发布。客户端仍使用原订阅地址。不要重写分支历史。
+
+## AdGuard 镜像
+
+[外置库工作流](https://github.com/ImAubrey/v2ray-rules-dat/actions/workflows/block-list.yml) 的独立同步任务在干净的运行器上读取 `block-list` 分支。八个固定文件必须与 `adguard/SHA256SUMS` 一一匹配，才能将它们连同清单一起快进推送到 `ImAubrey/AdGuard-Rule` 的 `main`。没有变化时不提交。构建失败时不更新镜像，推送冲突时保留对方的提交。
+
+如果只需重试同步，在上面的工作流选 `Run workflow`，分支选 `master`，勾选 `mirror_only`。这会读取已有的最新成功快照，不重新下载上游列表。可在镜像仓库的根目录执行 `sha256sum -c SHA256SUMS` 复核。
+
+镜像任务仅有只读的 `GITHUB_TOKEN`。只有最后的 SSH 推送步骤使用 `adguard-mirror` 环境中的 `ADGUARD_MIRROR_DEPLOY_KEY`。环境只接受 `master`，公钥只在目标仓库注册。轮换时先注册新的专用部署公钥，更新环境密钥，待一次真实写入验证后撤销旧公钥。GitHub 更换 SSH 主机密钥时需先核对[官方指纹](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints)。
 
 ## 来源与边界
 

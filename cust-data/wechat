@@ -1,0 +1,39 @@
+# WeChat and Weixin service domains.
+servicewechat.com
+wechat.com
+wechatlegal.net
+wechatpay.cn
+weixin.com
+weixin.qq.com
+weixin.qq.com.cn
+weixinbridge.com
+weixinsxy.com
+wx.qq.com
+wxs.qq.com
+wxs.qq.com.cn
+
+# Hosts on shared Tencent domains, reviewed against the WeChat Android APK.
+# novac2c.cdn.weixin.qq.com is covered by weixin.qq.com above.
+wxapp.tc.qq.com
+wxapp.tc.qq.com.cn
+full:wxappthumb.tc.qq.com
+full:wxappthumb.tc.qq.com.cn
+full:weixinf.tc.qq.com
+full:weixinf.tc.qq.com.cn
+full:vweixinf.tc.qq.com
+full:vweixinthumb.tc.qq.com
+full:vweixinthumb.tc.qq.com.cn
+full:marscdnbypass-wxapp.tc.qq.com
+full:wximg.qq.com
+full:cmmsns.qpic.cn
+full:mmbiz.qpic.cn
+full:mmsns.qpic.cn
+full:shmmsns.qpic.cn
+full:shsrcmmsns.qpic.cn
+full:szmmsns.qpic.cn
+full:szsrcmmsns.qpic.cn
+full:cwx.qlogo.cn
+full:cwxlive.qlogo.cn
+full:mmbiz.qlogo.cn
+full:thirdwx.qlogo.cn
+full:wx.qlogo.cn

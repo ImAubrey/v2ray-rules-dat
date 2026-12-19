@@ -163,7 +163,11 @@ jobs:
           curl -fsSL --retry 3 "$CATEGORY_DOWNLOAD_GAME" | awk '{l=$0; sub(/\r$/,"",l); if(l~/^[[:space:]]*#/||l~/^[[:space:]]*$/){if(!s[l]++)print l; next} gsub(/^[ \t]+|[ \t]+$/,"",l); if(l~/^\./){sub(/^\./,"",l); l="domain:*." l} if(!s[l]++)print l}' | tee ./community/data/category-download-game category-download-game.txt
           curl -fsSL --retry 3 "$CATEGORY_DOH" | awk '{l=$0; sub(/\r$/,"",l); if(l~/^[[:space:]]*#/||l~/^[[:space:]]*$/){if(!s[l]++)print l; next} gsub(/^[ \t]+|[ \t]+$/,"",l); if(l~/^\./){sub(/^\./,"",l); l="domain:*." l} if(!s[l]++)print l}' | tee ./community/data/category-doh category-doh.txt
       - name: Import local GeoSite categories
-        run: cp cust-data/* community/data/
+        run: |
+          cp cust-data/* community/data/
+          if ! grep -Eq '^[[:space:]]*include:wechat[[:space:]]*(#.*)?$' community/data/tencent; then
+            printf '\ninclude:wechat\n' >> community/data/tencent
+          fi
 
       - name: Include the same PCDN policy in both default ad categories
         run: |

@@ -25,6 +25,12 @@
 
 ## 本地检查
 
+`geosite:wechat` 的规则在 [cust-data/wechat](cust-data/wechat)。主库构建会把它纳入 `geosite:tencent`。更新时可用下面的命令检查官网当前 APK，或用 `--apk /path/to/wechat.apk` 检查本地文件。结果包含域名所在的包内文件，审核后再更新分类。
+
+```bash
+python3 scripts/extract_wechat_domains.py --official --output /path/to/output/wechat-domains.tsv
+```
+
 使用 Python 3.11 以上版本、Go 1.21.10 以上版本和 curl。下面的最后一行用于已有 V2Fly 数据目录的联网试编，指定一个新的输出目录。
 
 ```bash

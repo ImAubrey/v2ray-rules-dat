@@ -40,14 +40,18 @@ def check_apk(apk):
             raise ValueError(f"找不到 APK 清单: {apk}")
 
 
-def download_official(directory):
+def official_apk_url():
     request = Request(OFFICIAL_SITE, headers={"User-Agent": "Mozilla/5.0"})
     with urlopen(request, timeout=30) as response:
         page = response.read(4 * 1024 * 1024).decode("utf-8")
     match = OFFICIAL_APK.search(page)
     if not match:
         raise ValueError("微信官网没有返回可识别的 ARM64 APK 链接")
-    apk_url = match.group()
+    return match.group()
+
+
+def download_official(directory, apk_url=None):
+    apk_url = apk_url or official_apk_url()
     directory.mkdir(parents=True, exist_ok=True)
     apk = directory / Path(urlsplit(apk_url).path).name
     if apk.exists():

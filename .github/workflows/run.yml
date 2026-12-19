@@ -1,6 +1,11 @@
 name: Build V2Ray rules dat files
 on:
   workflow_dispatch:
+    inputs:
+      check_wechat:
+        description: Check the official WeChat APK version before compiling
+        type: boolean
+        default: true
   schedule:
     - cron: "0 22 * * *"
   push:
@@ -52,6 +57,29 @@ jobs:
 
       - name: Checkout the source, overrides and compiler together
         uses: actions/checkout@v5
+
+      - name: Check for a new WeChat APK
+        if: github.ref == 'refs/heads/master' && (github.event_name == 'schedule' || inputs.check_wechat)
+        run: |
+          sdk="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          apksigner="$(find "$sdk/build-tools" -name apksigner -type f 2>/dev/null | sort -V | tail -n 1 || true)"
+          if ! python3 -B scripts/refresh_wechat_rules.py \
+            --output cust-data/wechat-apk --cache-dir "$RUNNER_TEMP/wechat-apk" \
+            --apksigner "${apksigner:-apksigner}"; then
+            echo "::warning::WeChat APK check failed. Building with the saved WeChat rules."
+            exit 0
+          fi
+          git add -- cust-data/wechat-apk
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh signed WeChat APK media rules'
+          if ! git push origin HEAD:master; then
+            git pull --rebase origin master
+            git push origin HEAD:master
+          fi
 
       - name: Checkout v2fly/domain-list-community
         uses: actions/checkout@v5

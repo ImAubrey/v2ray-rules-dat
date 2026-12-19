@@ -25,7 +25,9 @@
 
 ## 本地检查
 
-`geosite:wechat` 的规则在 [cust-data/wechat](cust-data/wechat)。主库构建会把它纳入 `geosite:tencent`。更新时可用下面的命令检查官网当前 APK，或用 `--apk /path/to/wechat.apk` 检查本地文件。结果包含域名所在的包内文件，审核后再更新分类。
+`geosite:wechat` 的规则在 [cust-data/wechat](cust-data/wechat)，主库将它纳入 `geosite:tencent`。每日编译开始时检查微信官网的 Android APK 构建号。构建号没有增加时直接使用已有规则。发现新版时下载 APK，验证腾讯签名，再把媒体库中符合规则的主机名以精确匹配写入 [cust-data/wechat-apk](cust-data/wechat-apk)，提交后进入同一次编译。查询或验签失败时沿用已有规则。旧版观察到的域名继续保留，直到人工清理。
+
+手动运行主库工作流时也可以启用 `check_wechat`。下面的命令可以单独列出包内域名和来源文件，使用 `--apk /path/to/wechat.apk` 可读取本地文件。
 
 ```bash
 python3 scripts/extract_wechat_domains.py --official --output /path/to/output/wechat-domains.tsv

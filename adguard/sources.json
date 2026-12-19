@@ -1,0 +1,110 @@
+{
+  "inputs": [
+    {
+      "source": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_53.txt",
+      "sha256": "831e7936d7ed7a70f37fb4f1ccc8b0d64e265580b20b9eb68909c639bfbedcd8",
+      "records": 921
+    },
+    {
+      "source": "https://ublockorigin.github.io/uAssets/filters/badware.txt",
+      "sha256": "fade9dc0c6a95a64011b55f12e28bb0bdb574fda2822801bc2af33687f2ef2e9",
+      "records": 4755
+    },
+    {
+      "source": "https://ruleset.skk.moe/Internal/reject-adguardhome.txt",
+      "sha256": "32e4962625191788fc1977cd049b168ec8e56660c0f98697a23bf45bd169b428",
+      "records": 155306
+    },
+    {
+      "source": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_2.txt",
+      "sha256": "bc11c9c25e3ed762fcf6858494c001c7c14ed48ee1f1d7b1a35e8060c4772032",
+      "records": 6540
+    },
+    {
+      "source": "https://easylist-downloads.adblockplus.org/antiadblockfilters.txt",
+      "sha256": "6cf0e10f58d6d4e43ce60286f40751dd8d9a2ba740c2781e7ea052ae4d17aa35",
+      "records": 2976
+    },
+    {
+      "source": "https://easylist.to/easylist/easyprivacy.txt",
+      "sha256": "83d002053bc30ddf9f11655cbbe848799b6d63a75acb45b9681dfe9239d6a2c2",
+      "records": 57107
+    },
+    {
+      "source": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_4.txt",
+      "sha256": "b27e4cb4f7e1c6d9216e8b29b449c1e2e61c3e7e61b5060df2dddcf6756a1af6",
+      "records": 13119
+    },
+    {
+      "source": "https://anti-ad.net/adguard.txt",
+      "sha256": "bf22981dc7034001415ac06f708064efe623cb23b386e2d5c2885ed154bd4574",
+      "records": 102195
+    },
+    {
+      "source": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_32.txt",
+      "sha256": "5e2f74375765ae0819002df30d6201a32d28cd0a663301c83fc6e6d5334860fb",
+      "records": 419952
+    },
+    {
+      "source": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_30.txt",
+      "sha256": "5971959965c4f93b3f74a0d8e46e365e5cd607871b039005e1433044871e93aa",
+      "records": 15609
+    },
+    {
+      "source": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_9.txt",
+      "sha256": "eb39fd14a00b4f003db255852f60af9257c738b64ae8f6f839e11cef03528e6c",
+      "records": 13468
+    },
+    {
+      "source": "https://raw.githubusercontent.com/Cats-Team/AdRules/main/dns.txt",
+      "sha256": "5b50382539b642a8aabac2cea296466f24562cbac7e5dacfdd13eda36c08bdea",
+      "records": 228895
+    },
+    {
+      "source": "https://raw.githubusercontent.com/zsakvo/AdGuard-Custom-Rule/master/rule/zhihu.txt",
+      "sha256": "ff7de6d8aaf9f706a4238b9c502b188ce36539ed362a31b9726dfcab8fcbbd9c",
+      "records": 11
+    },
+    {
+      "source": "https://raw.githubusercontent.com/hoshsadiq/adblock-nocoin-list/master/hosts.txt",
+      "sha256": "41c0e875b48dc65282c9aee579ae315eb557f115be654d6a9e4fccac7db9a2d1",
+      "records": 315
+    },
+    {
+      "source": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_10.txt",
+      "sha256": "2a905c05127a5c1479178bec9a50161c4c08abf0fd4aaa971d6e5579ad5f1198",
+      "records": 916
+    },
+    {
+      "source": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_18.txt",
+      "sha256": "5f4eded5bd6a5678cc10b47af4f7b00db588bb196a27c7ad6ff67349a3c4924a",
+      "records": 150651
+    },
+    {
+      "source": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_44.txt",
+      "sha256": "3a7446daed8c6fb4c2f41025060152697cb0fd4a302e79899f30a08784062eb1",
+      "records": 865859
+    },
+    {
+      "source": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_54.txt",
+      "sha256": "91ff4b1ff63ddd14be892a9d3a328b3aeda5adedbd1519276679148cabb5e1ee",
+      "records": 1887
+    },
+    {
+      "source": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_55.txt",
+      "sha256": "ba6e87c2c8d2c1e29e9824b61d0007884c403736c60822d18ef6363189c325d4",
+      "records": 1381
+    },
+    {
+      "source": "mylist.txt",
+      "sha256": "cf2b72ff232c8b0ca1db402adbd672a5d57608449c9c4ec33cceda610381a3eb",
+      "records": 143
+    }
+  ],
+  "unique": {
+    "domain": 1636402,
+    "regex": 1678,
+    "hosts": 33409,
+    "modify": 18904
+  }
+}

@@ -70,22 +70,38 @@
         "path": "extra-data/compute-sharing.txt"
       }
     },
+    "adguard-aubrey-custom": {
+      "input_sha256": "ccd315bf965c4926ec43f97ed966410ba173bdb59143596179d8abbe8efe2d89",
+      "category_records": {
+        "adguard-aubrey-custom-important-block": 3,
+        "adguard-aubrey-custom": 8
+      },
+      "skipped_rules": {},
+      "tags": {
+        "important-block": "ext:block-list.dat:adguard-aubrey-custom-important-block",
+        "block": "ext:block-list.dat:adguard-aubrey-custom"
+      },
+      "source": {
+        "type": "local",
+        "path": "adguard/single-custom-list.txt"
+      }
+    },
     "adguard-github": {
-      "input_sha256": "a96b531cdff7b9dbe37de9b3995077bbab64cc79bfaa2b30a1ac46342ebf0835",
+      "input_sha256": "5fdd6a919f23ffd88248ce4cc8fc5335d7e54a92bdd9333a57b26572e1cca293",
       "category_records": {
         "adguard-github-important-allow": 19,
         "adguard-github-important-block": 12,
         "adguard-github-allow": 150,
-        "adguard-github": 1554159
+        "adguard-github": 1668984
       },
       "skipped_rules": {
         "badfilter": 2,
-        "exception_modifiers": 861,
+        "exception_modifiers": 863,
         "exception_pattern": 62,
         "exception_regex": 6,
-        "modifiers": 8719,
-        "regex": 3759,
-        "unsupported_pattern": 7043
+        "modifiers": 8589,
+        "regex": 3765,
+        "unsupported_pattern": 7071
       },
       "tags": {
         "important-allow": "ext:block-list.dat:adguard-github-important-allow",
@@ -128,8 +144,8 @@
         }
       },
       "source": {
-        "type": "https",
-        "url": "https://raw.githubusercontent.com/ImAubrey/AdGuard-Rule/main/rule/all.txt"
+        "type": "generated",
+        "path": "adguard/rule/all.txt"
       }
     },
     "adguard-doh": {
@@ -150,22 +166,6 @@
       "source": {
         "type": "https",
         "url": "https://raw.githubusercontent.com/dibdot/DoH-IP-blocklists/master/doh-domains.txt"
-      }
-    },
-    "adguard-aubrey-custom": {
-      "input_sha256": "ccd315bf965c4926ec43f97ed966410ba173bdb59143596179d8abbe8efe2d89",
-      "category_records": {
-        "adguard-aubrey-custom-important-block": 3,
-        "adguard-aubrey-custom": 8
-      },
-      "skipped_rules": {},
-      "tags": {
-        "important-block": "ext:block-list.dat:adguard-aubrey-custom-important-block",
-        "block": "ext:block-list.dat:adguard-aubrey-custom"
-      },
-      "source": {
-        "type": "https",
-        "url": "https://raw.githubusercontent.com/ImAubrey/AdGuard-Rule/main/single-custom-list.txt"
       }
     },
     "adguard-rebind": {

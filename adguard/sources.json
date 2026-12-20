@@ -12,8 +12,8 @@
     },
     {
       "source": "https://ruleset.skk.moe/Internal/reject-adguardhome.txt",
-      "sha256": "32e4962625191788fc1977cd049b168ec8e56660c0f98697a23bf45bd169b428",
-      "records": 155306
+      "sha256": "bdcf5c99e2187fe81cbd647237a35f623c65cfaaae0684284cd4f22f4aab294d",
+      "records": 155399
     },
     {
       "source": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_2.txt",
@@ -22,13 +22,13 @@
     },
     {
       "source": "https://easylist-downloads.adblockplus.org/antiadblockfilters.txt",
-      "sha256": "a952fb6255b28292f318d32102a16469122cf060a8f2ec2d71649e712e707ccc",
+      "sha256": "20b6238862d1e7793cc3e9a75e2cdf9b138d6a16c6c6eaa6e35678dae339a724",
       "records": 2976
     },
     {
       "source": "https://easylist.to/easylist/easyprivacy.txt",
-      "sha256": "4f88004e3afe0e4fd2462a6f910bbd5982f2444fe7d8d855bf1ab1c17db4e1a0",
-      "records": 57108
+      "sha256": "4b7ae60310c2c0da7bdd4a64eecd5318770b2b1982f8c4d9490c6109a07548b8",
+      "records": 57119
     },
     {
       "source": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_4.txt",
@@ -37,8 +37,8 @@
     },
     {
       "source": "https://anti-ad.net/adguard.txt",
-      "sha256": "bf22981dc7034001415ac06f708064efe623cb23b386e2d5c2885ed154bd4574",
-      "records": 102195
+      "sha256": "bfb04dbdcdf63806e98b57ebf8bca1c0b20b423858e24f8052cbb8b1faec6e74",
+      "records": 103074
     },
     {
       "source": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_32.txt",
@@ -47,8 +47,8 @@
     },
     {
       "source": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_30.txt",
-      "sha256": "5971959965c4f93b3f74a0d8e46e365e5cd607871b039005e1433044871e93aa",
-      "records": 15609
+      "sha256": "8dab96b5952864509870c7a8f48821cf05fad284227ed4fbdb21f9a05828ffa8",
+      "records": 15503
     },
     {
       "source": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_9.txt",
@@ -57,8 +57,8 @@
     },
     {
       "source": "https://raw.githubusercontent.com/Cats-Team/AdRules/main/dns.txt",
-      "sha256": "5b50382539b642a8aabac2cea296466f24562cbac7e5dacfdd13eda36c08bdea",
-      "records": 228895
+      "sha256": "07c3d70ca05fcb7bf780bd32a85e7725253609bd502821d1f6308bb7d2684718",
+      "records": 229174
     },
     {
       "source": "https://raw.githubusercontent.com/zsakvo/AdGuard-Custom-Rule/master/rule/zhihu.txt",
@@ -72,18 +72,18 @@
     },
     {
       "source": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_10.txt",
-      "sha256": "2a905c05127a5c1479178bec9a50161c4c08abf0fd4aaa971d6e5579ad5f1198",
+      "sha256": "a910f7588e609adb304e0cd8e294b4bda6a0c470462def71c99f506c1611f6bb",
       "records": 916
     },
     {
       "source": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_18.txt",
-      "sha256": "5f4eded5bd6a5678cc10b47af4f7b00db588bb196a27c7ad6ff67349a3c4924a",
-      "records": 150651
+      "sha256": "3e7ec7e76353cc462d51cd4f1cae2145a33451b9a116b63e51d882740925df93",
+      "records": 150183
     },
     {
       "source": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_44.txt",
-      "sha256": "3a7446daed8c6fb4c2f41025060152697cb0fd4a302e79899f30a08784062eb1",
-      "records": 865859
+      "sha256": "6806c654ca2443360d0c066ac518fe4b09c1edcd8a3bb74a630bd3c501f48d41",
+      "records": 871518
     },
     {
       "source": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_54.txt",
@@ -107,9 +107,9 @@
     }
   ],
   "unique": {
-    "domain": 1636411,
+    "domain": 1642714,
     "regex": 1678,
     "hosts": 33409,
-    "modify": 18905
+    "modify": 18907
   }
 }

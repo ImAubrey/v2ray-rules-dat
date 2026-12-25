@@ -7,13 +7,13 @@
     },
     {
       "source": "https://ublockorigin.github.io/uAssets/filters/badware.txt",
-      "sha256": "467ee13eab7c6a7fa24c20f722aada62741a67f117276567b85f7db11a1bcdd1",
-      "records": 4756
+      "sha256": "d3158078e7cebeccf638cf7a338010c07f889644de64b8a56242bc278cddf1ea",
+      "records": 4757
     },
     {
       "source": "https://ruleset.skk.moe/Internal/reject-adguardhome.txt",
-      "sha256": "ea5342af15c065fe18d003da65a57b379c4828c41ba797d595a34c3302ed633c",
-      "records": 155814
+      "sha256": "e2bc4789dbe2b229d8ff92525dc4d081f3e8157e8697eed42cc1557f22743728",
+      "records": 155668
     },
     {
       "source": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_2.txt",
@@ -22,18 +22,18 @@
     },
     {
       "source": "https://easylist-downloads.adblockplus.org/antiadblockfilters.txt",
-      "sha256": "4663abec9eac998a0776333531bf2dded44da0bf8e44244a89949508d8df1410",
+      "sha256": "db802ce4ad8e9738487e11aa055c94437d987263496023f0c3021bca91299df2",
       "records": 2976
     },
     {
       "source": "https://easylist.to/easylist/easyprivacy.txt",
-      "sha256": "3e7930a6395643cf3cc23d675d5036fdfae468ec6be4b77be4867188e87f7179",
-      "records": 57175
+      "sha256": "9ee721c42b6dcdc1346b58e1039f47a4a71e5e089ea2983ff17bb7c3d80f168d",
+      "records": 57194
     },
     {
       "source": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_4.txt",
-      "sha256": "4374357361b16a0653dc2f1c68ab64b6e4b9ab91c3573e6a9f35bc47b6847db3",
-      "records": 13119
+      "sha256": "4cea6d506252d3192a022a9d9d41d6f7f4dedcbf1251227cfd16838b7c76f3b0",
+      "records": 13116
     },
     {
       "source": "https://anti-ad.net/adguard.txt",
@@ -47,8 +47,8 @@
     },
     {
       "source": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_30.txt",
-      "sha256": "203691c946d65c2f71ce76825776ca6aeecfbc903c97e8130d79f0aae1090bb6",
-      "records": 14716
+      "sha256": "49af12d356ef44a60b004c59511b65213e0686909d17eea841595cf3c44e358f",
+      "records": 14446
     },
     {
       "source": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_9.txt",
@@ -57,8 +57,8 @@
     },
     {
       "source": "https://raw.githubusercontent.com/Cats-Team/AdRules/main/dns.txt",
-      "sha256": "14a4f9e9b26cc39441934bef1f3865e3cbe1aac91371774ed8143021399e62d5",
-      "records": 230367
+      "sha256": "f4535d6d439a69cadffe9c87a754bf58ab32ffa29e10f2cd792c99cbe5a8e27b",
+      "records": 230732
     },
     {
       "source": "https://raw.githubusercontent.com/zsakvo/AdGuard-Custom-Rule/master/rule/zhihu.txt",
@@ -72,22 +72,22 @@
     },
     {
       "source": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_10.txt",
-      "sha256": "cf5c1c9261e352f7d1b7f60a34d1b3499be228803d63672b00c6f9e621deff33",
-      "records": 914
+      "sha256": "0c6c939211692657d303d0f9ee286d476f5910f657f80cb2f451e2f9e8da66c1",
+      "records": 915
     },
     {
       "source": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_18.txt",
-      "sha256": "6bdc2181b172d7b9c76f3a0a62818fac2b6b21716624ab9d8cc604a625620b3f",
-      "records": 148444
+      "sha256": "bf89bfb80a8acb398d76d467bc55505a21633bb95c909c3117d3c385af85341f",
+      "records": 147854
     },
     {
       "source": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_44.txt",
-      "sha256": "e5b2f49700942bcb7245f25dbe8d28b4848a620bd953d6e964c6a880de604b6e",
-      "records": 872741
+      "sha256": "5d91089b1e35f59413dc860a2cb81cbbc779566f0653b9bfd353bf30d94d4c15",
+      "records": 871154
     },
     {
       "source": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_54.txt",
-      "sha256": "abf015e5d05a9f95312336eb182fbacf567708dfa14b6697799fea3dcfaa7d50",
+      "sha256": "6dbe16a19a4df684adf511f663e8aa179b9e26cc2932b861470cd179aa2345cd",
       "records": 1892
     },
     {
@@ -107,9 +107,9 @@
     }
   ],
   "unique": {
-    "domain": 1644123,
+    "domain": 1642033,
     "regex": 1678,
-    "hosts": 33409,
-    "modify": 18922
+    "hosts": 33406,
+    "modify": 18925
   }
 }

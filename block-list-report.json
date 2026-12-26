@@ -143,21 +143,21 @@
       }
     },
     "adguard-github": {
-      "input_sha256": "89c87e36922bf993cd798079010160a4373ae0b2897c673821ec222c390031e7",
+      "input_sha256": "553ad0e321c292b2ef234fe4e218e45c9b823340ed3756dd4d038a0e800fb5c3",
       "category_records": {
         "adguard-github-important-allow": 19,
         "adguard-github-important-block": 12,
         "adguard-github-allow": 151,
-        "adguard-github": 1674610
+        "adguard-github": 1663436
       },
       "skipped_rules": {
         "badfilter": 2,
-        "exception_modifiers": 867,
+        "exception_modifiers": 865,
         "exception_pattern": 62,
         "exception_regex": 6,
-        "modifiers": 8594,
-        "regex": 3768,
-        "unsupported_pattern": 7079
+        "modifiers": 8598,
+        "regex": 3770,
+        "unsupported_pattern": 7084
       },
       "tags": {
         "important-allow": "ext:block-list.dat:adguard-github-important-allow",
@@ -205,9 +205,9 @@
       }
     },
     "adguard-doh": {
-      "input_sha256": "02c0b4a55c1d28aaf569d513d153d05929849314fb53ce0ce32ca118a155f70f",
+      "input_sha256": "f49f4947cccab1d793c28a6cadcb90754b89cc1f51dfef50a2dac42fbc9bde74",
       "category_records": {
-        "adguard-doh": 1386
+        "adguard-doh": 1383
       },
       "skipped_rules": {},
       "tags": {

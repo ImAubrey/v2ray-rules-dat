@@ -213,6 +213,7 @@ aniscartujo.com
 annas-archive.gd
 annas-archive.gl
 annas-archive.pk
+anntw.com
 anobii.com
 anonfiles.com
 anonymouse.org
@@ -303,6 +304,7 @@ asianfanfics.com
 asiansexdiary.com
 asiaone.com
 asiasociety.org
+asiatimes.com
 ask.com
 askstudent.com
 askynz.net
@@ -625,10 +627,12 @@ bullog.org
 bullogger.com
 bumingbai.net
 bunbunhk.com
+bunshun.jp
 busayari.com
 business-humanrights.org
 business.page
 businessinsider.com
+businessinsider.jp
 businesstoday.com.tw
 busu.org
 buygpt.pro
@@ -719,6 +723,7 @@ cdn2.apple-mapkit.com
 cdn3.apple-mapkit.com
 cdn4.apple-mapkit.com
 cdninstagram.com
+cdns.com.tw
 cdp1998.org
 cdp2006.org
 cdpeu.org
@@ -764,6 +769,8 @@ chenpokong.com
 chenpokongvip.com
 cherrysave.com
 chhongbi.org
+chiangraitimes.com
+chibanippo.co.jp
 chii.in
 china-mmm.net
 china-review.com.ua
@@ -820,6 +827,7 @@ chromecast.com
 chromeexperiments.com
 chromestatus.com
 cht.com.tw
+chugoku-np.co.jp
 ci-en.jp
 cia.gov
 cici.com
@@ -892,6 +900,7 @@ cn.theaustralian.com.au
 cna.com.tw
 cnbeta.com.tw
 cnd.org
+cnews.com.tw
 cnnews.chosun.com
 cnpolitics.org
 cnyes.com
@@ -1067,6 +1076,7 @@ devpn.com
 devstreaming-cdn.apple.com
 devv.ai
 dh.net
+diamond.jp
 diaoyuislands.org
 digiland.tw
 digisfera.com
@@ -1588,6 +1598,7 @@ glass8.eu
 global.bing.com
 global.ssl.fastly.net
 globaljihad.net
+globalnewstv.com.tw
 globalrescue.net
 globalvoices.org
 globalvoicesonline.org
@@ -1939,6 +1950,7 @@ guaguass.com
 guangming.com.my
 guishan.org
 gumroad.com
+gunosy.com
 gunsamerica.com
 gutteruncensored.com
 guzzoni-apple-com.v.aaplimg.com
@@ -2048,6 +2060,7 @@ hmvdigital.ca
 hmvdigital.com
 hnjhj.com
 hojemacau.com.mo
+hokkaido-np.co.jp
 hola.com
 hola.org
 hole.thu.monster
@@ -2123,6 +2136,7 @@ hybrid-analysis.com
 hyperbeam.com
 hyperrate.com
 hypothes.is
+i-meihua.com
 i-scmp.com
 i.111666.best
 i.lithium.com
@@ -2291,6 +2305,7 @@ iwara.tv
 ixquick.com
 iyouport.com
 iyouport.org
+j-cast.com
 j.mp
 jable.tv
 jamestown.org
@@ -2312,6 +2327,7 @@ javhuge.com
 javlibrary.com
 javmobile.net
 javseen.com
+jbpress.ismedia.jp
 jcpenney.com
 jex.com
 jgoodies.com
@@ -2357,6 +2373,7 @@ kagyuoffice.org
 kagyuoffice.org.tw
 kakao.com
 kanald.com.tr
+kanaloco.jp
 kannewyork.com
 kanshifang.com
 kantie.org
@@ -2394,6 +2411,7 @@ kk-whys.co.jp
 kkbox.com
 kknews.cc
 knowyourmeme.com
+kobe-np.co.jp
 kobo.com
 kobobooks.com
 kompozer.net
@@ -2413,6 +2431,7 @@ kurtmunger.com
 kwcg.ca
 kwongwah.com.my
 kxsw.life
+kyoto-np.co.jp
 kzaobao.com
 kzeng.info
 lab.skk.moe
@@ -2554,6 +2573,7 @@ madrau.com
 madthumbs.com
 mahjongsoul.com
 main-ecnpaper-economist.content.pugpig.com
+mainichi.jp
 maiplus.com
 makemymood.com
 mandiant.com
@@ -2819,7 +2839,9 @@ newhighlandvision.com
 newindianexpress.com
 newmitbbs.com
 news.ebc.net.tw
+news.livedoor.com
 news.mt.co.kr
+news.ntv.co.jp
 news.seehua.com
 news.tvbs.com.tw
 news.ycombinator.com
@@ -2827,8 +2849,10 @@ news1.kr
 news18.com
 newsancai.com
 newsblur.com
+newsdig.tbs.co.jp
 newshub.co.nz
 newsmax.com
+newspicks.com
 newstamago.com
 newstapa.org
 newstatesman.com
@@ -2858,6 +2882,7 @@ nic.cz.cc
 nic.gov
 nicoseiga.jp
 nicovideo.jp
+nifty.com
 nightswatch.top
 nikke-en.com
 nikke-jp.com
@@ -2866,6 +2891,7 @@ nikke.hotcool.tw
 nikkei.com
 ninjaproxy.ninja
 nirsoft.net
+nishinippon.co.jp
 nitter.cc
 nitter.net
 niu.moe
@@ -2944,6 +2970,7 @@ ok.ru
 okayfreedom.com
 okcoin.com
 okex.com
+okinawatimes.co.jp
 okk.tw
 oklink.com
 okpool.me
@@ -3115,6 +3142,7 @@ pinterest.nz
 pinterest.ph
 pinterest.pt
 pinterest.se
+pinview.com.tw
 pixeldrain.com
 pixelqi.com
 pixiv.net
@@ -3184,6 +3212,7 @@ premproxy.com
 presentation.new
 presentationzen.com
 president.ir
+president.jp
 presidentlee.tw
 prestige-av.com
 primevideo.com
@@ -3537,9 +3566,11 @@ slickvpn.com
 slides.com
 slides.new
 slideshare.net
+slownews.com
 slutmoonbeam.com
 sm-miracle.com
 smartdnsproxy.com
+smartnews.com
 smh.com.au
 smn.news
 smp-device-content.apple.com
@@ -3744,6 +3775,7 @@ taiwanhot.net
 taiwanjustice.net
 taiwanncf.org.tw
 taiwannews.com.tw
+taiwantimes.com.tw
 taiwantoday.tw
 taiwantt.org.tw
 talkatone.com
@@ -3758,6 +3790,7 @@ tapanwap.com
 tapatalk.com
 taptap.io
 tardigrade.io
+taronews.tw
 tarr.uspto.gov
 taup.net
 taweet.com
@@ -3799,6 +3832,9 @@ tfiflve.com
 tg-me.com
 tg.dev
 tgstat.com
+thaiexaminer.com
+thaipbsworld.com
+thaipublica.org
 the-sun.com
 theatlantic.com
 theatrum-belli.com
@@ -3950,6 +3986,7 @@ togetter.com
 token.im
 tokenlon.im
 tokenplus.app
+tokyo-np.co.jp
 tokyo-porn-tube.com
 tokyocn.com
 tomp3.cc
@@ -4090,6 +4127,7 @@ twt.tl
 twtkr.com
 twttr.com
 tx.me
+txbiz.tv-tokyo.co.jp
 tybio.com.tw
 tycool.com
 typepad.com
@@ -4346,6 +4384,7 @@ weights.com
 weijingsheng.org
 weiming.info
 weisuo.ws
+welib.gl
 welt.de
 wemigrate.org
 wengewang.org
@@ -4485,6 +4524,7 @@ www.wan-press.org
 www.websnapr.com
 www.xicons.org
 www.zensur.freerk.com
+www3.nhk.or.jp
 wxw.cat
 wxw.moe
 x-art.com
@@ -4591,6 +4631,7 @@ yizhihongxing.com
 yobit.net
 yobt.tv
 yogichen.org
+yomiuri.co.jp
 you-get.org
 you.com
 youjizz.com

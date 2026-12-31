@@ -27,6 +27,8 @@
 
 `geosite:wechat` 的规则在 [cust-data/wechat](cust-data/wechat)，主库将它纳入 `geosite:tencent`。每日编译开始时检查微信官网的 Android APK 构建号。构建号没有增加时直接使用已有规则。发现新版时下载 APK，验证腾讯签名，再把媒体库中符合规则的主机名以精确匹配写入 [cust-data/wechat-apk](cust-data/wechat-apk)，提交后进入同一次编译。查询或验签失败时沿用已有规则。旧版观察到的域名继续保留，直到人工清理。
 
+`geosite:unwelcome-domain` 收录成人和盗版站点使用的广告域名，对应的 IP 列表是 [ImAubrey/geoip](https://github.com/ImAubrey/geoip) 的 `geoip:unwelcome-ip`。手写部分在 [cust-data/unwelcome-domain](cust-data/unwelcome-domain)。smartreco 广告网络的域名由 `scripts/refresh_unwelcome_domains.py` 在每日构建前读取站点公布的域名池，写入 [cust-data/unwelcome-domain-reco](cust-data/unwelcome-domain-reco)。固定站点不可用时改用 urlscan 的公开记录寻找其他站点。只收录符合该网络命名规律的域名，其他域名只在日志中给出警告，需人工确认。读取失败时沿用已有规则，旧域名保留到人工清理。
+
 手动运行主库工作流时也可以启用 `check_wechat`。下面的命令可以单独列出包内域名和来源文件，使用 `--apk /path/to/wechat.apk` 可读取本地文件。
 
 ```bash

@@ -23,7 +23,7 @@ class ReleaseTests(unittest.TestCase):
 
     def test_draft_must_match_all_assets(self):
         paths = verify(self.root)
-        self.assertEqual(len(paths), 17)
+        self.assertEqual(len(paths), 18)
         uploaded = [{"name": p.name, "size": p.stat().st_size, "state": "uploaded",
                      "digest": "sha256:" + sha256(p)} for p in paths]
         self.assertEqual(verify(self.root, uploaded), paths)

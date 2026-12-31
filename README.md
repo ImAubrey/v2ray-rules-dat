@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | 默认直连、代理、广告的增删 | [rules/overrides](rules/overrides) | [主库 Release](https://github.com/ImAubrey/v2ray-rules-dat/releases/latest) 和 [release 分支](https://github.com/ImAubrey/v2ray-rules-dat/tree/release) |
 | GeoSite 自定义分类 | [cust-data](cust-data) | `geosite.dat`，自动计入 `ALL` |
+| 不受欢迎的广告域名 | [unwelcome-domain](cust-data/unwelcome-domain) | `geosite:unwelcome-domain`，另有独立的 [unwelcome-domain.dat](https://raw.githubusercontent.com/ImAubrey/v2ray-rules-dat/release/unwelcome-domain.dat) |
 | AdGuard 聚合来源、手写例外 | [upstreams.txt](block-list/adguard/upstreams.txt)、[mylist.txt](block-list/adguard/mylist.txt) | `ext:block-list.dat:adguard-github` 和 [AdGuard 文本镜像](https://github.com/ImAubrey/AdGuard-Rule/tree/main/rule) |
 | 独立私人规则 | [single-custom-list.txt](block-list/adguard/single-custom-list.txt) | `ext:block-list.dat:adguard-aubrey-custom` |
 | PCDN 专用调度与边缘节点 | [厂商列表](block-list/extra-data/pcdn) | 默认广告组、AdGuard 及独立 `category-pcdn` |

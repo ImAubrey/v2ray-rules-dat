@@ -1,7 +1,0 @@
-# Advertising networks seen on adult and piracy sites. The matching address list is geoip:unwelcome-ip.
-include:unwelcome-domain-reco
-
-# Clickadu pop-up ads. The other Clickadu domains are already in the ad lists.
-clickadu.tech
-# Older smartreco domain, no longer in the published pool.
-smartxreco.com

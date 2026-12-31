@@ -9,8 +9,8 @@ ASSETS = (
     "china-list.txt", "direct-list.txt", "direct-tld-list.txt",
     "geoip.dat", "geoip.dat.sha256sum", "geosite.dat", "geosite.dat.sha256sum",
     "gfw.txt", "greatfire.txt", "ip-geo-api-catalog.json", "proxy-list.txt",
-    "reject-list.txt", "rules.zip", "rules.zip.sha256sum", "unwelcome-domain.dat",
-    "win-extra.txt", "win-spy.txt", "win-update.txt",
+    "reject-list.txt", "rules.zip", "rules.zip.sha256sum", "win-extra.txt",
+    "win-spy.txt", "win-update.txt",
 )
 TLD_LISTS = ("proxy-tld-list.txt", "reject-tld-list.txt")
 ARCHIVE_FILES = {"geoip.dat", "geosite.dat", "direct-list.txt", "proxy-list.txt", "reject-list.txt"}

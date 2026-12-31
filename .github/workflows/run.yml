@@ -81,25 +81,6 @@ jobs:
             git push origin HEAD:master
           fi
 
-      - name: Refresh the unwelcome advertising domains
-        if: github.ref == 'refs/heads/master' && github.event_name != 'push'
-        run: |
-          if ! python3 -B scripts/refresh_unwelcome_domains.py --output cust-data/unwelcome-domain-reco; then
-            echo "::warning::Unwelcome domain refresh failed. Building with the saved domains."
-            exit 0
-          fi
-          git add -- cust-data/unwelcome-domain-reco
-          if git diff --cached --quiet; then
-            exit 0
-          fi
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Refresh unwelcome advertising domains'
-          if ! git push origin HEAD:master; then
-            git pull --rebase origin master
-            git push origin HEAD:master
-          fi
-
       - name: Checkout v2fly/domain-list-community
         uses: actions/checkout@v5
         with:
@@ -266,17 +247,12 @@ jobs:
         run: |
           cd tools/geosite
           go run -mod=readonly ./ --datapath=../../community/data --togfwlist= --exportlists=
-          # A small separate file for hosts that follow only this category.
-          mkdir "$RUNNER_TEMP/unwelcome-domain"
-          cp ../../cust-data/unwelcome-domain* "$RUNNER_TEMP/unwelcome-domain/"
-          go run -mod=readonly ./ --datapath="$RUNNER_TEMP/unwelcome-domain" --datname=unwelcome-domain.dat --togfwlist= --exportlists=
 
       - name: Move and zip files and generate sha256 hash
         run: |
           install -Dp ./geoip.dat ./publish/geoip.dat
           install -Dp ./geoip.dat.sha256sum ./publish/geoip.dat.sha256sum
           install -Dp ./tools/geosite/publish/geosite.dat ./publish/geosite.dat
-          install -Dp ./tools/geosite/publish/unwelcome-domain.dat ./publish/unwelcome-domain.dat
           install -m 0644 "$RUNNER_TEMP/ip-geo-api-catalog.json" ./publish/
           install -p {proxy,direct,reject}-tld-list.txt ./publish/
           install -p {proxy,direct,reject}-list.txt ./publish/
